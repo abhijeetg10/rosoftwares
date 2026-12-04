@@ -19,9 +19,14 @@ Official website and digital showcase for **RO Softwares** — an agile product 
   - Tiered membership plans (Monthly ₹1,500, Half-Yearly ₹7,500, Yearly ₹12,000).
   - WhatsApp renewal alerts and QR code attendance passes.
 
-- **Engineering Leadership & Squad**
-  - Led by **Rehan Chougle** (Senior Software Developer & Lead Architect).
-  - Direct engineer-to-client communication without bureaucratic overhead.
+- **Executive Leadership & Engineering Team**
+  - **Mr. Rehan Chougle** — CEO & Senior Software Developer
+  - **Ms. Shweta Satpute** — Managing Director & Content Designer
+  - **Mr. Abhijeet Gaikwad** — Software Developer
+  - **Mr. Kartikesh Kolekar** — Software Developer
+  - **Mr. Pawadi Kanal** — Analyst Developer
+  - **Mr. Tejas Buva** — Analyst Developer
+  - Direct team-to-client communication without bureaucratic overhead.
 
 ---
 
@@ -43,15 +48,16 @@ Official website and digital showcase for **RO Softwares** — an agile product 
 
 ## 💻 Local Development
 
-Simply open `index.html` in any modern web browser or serve via Live Server:
+Requires **Node.js 22.5+** (built-in SQLite via `node:sqlite`, zero external npm install required).
 
 ```bash
-# Using Python built-in server
-python -m http.server 3000
-
-# Or open directly
-start index.html
+# Start the website, SQLite database & Admin Portal
+npm start
 ```
+
+- **Main Website:** `http://localhost:3000`
+- **Admin Panel:** `http://localhost:3000/admin` (default credentials: `admin` / `rosoftwares@2026`, configurable via `.env` — see `.env.example`)
+- **Database File:** Automatically created at `data/ro_softwares.db`
 
 ---
 

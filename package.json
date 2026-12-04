@@ -1,0 +1,14 @@
+{
+  "name": "ro-softwares-web",
+  "version": "1.1.0",
+  "description": "RO Softwares official website, course & internship registration platform, SQLite database, and admin dashboard.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

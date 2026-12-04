@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — RO Softwares</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="admin-body">
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <img src="ROLogo.jpeg" alt="RO Softwares" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">RO SOFTWARES</span>
+          <span class="brand-motto">ADMINISTRATION PORTAL</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light / Dark mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="/" class="btn btn-nav">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back to Website</span>
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+
+      <!-- Login View -->
+      <section id="loginSection" class="admin-login-wrap hidden">
+        <div class="admin-login-card">
+          <div class="admin-login-header">
+            <span class="tagline">RESTRICTED ACCESS</span>
+            <h1>Admin Sign In</h1>
+            <p>Sign in to manage GenAI 2027 course enrollments, 6-month internship applicants, and project inquiries.</p>
+          </div>
+
+          <form id="adminLoginForm" class="clean-form">
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input type="text" id="loginUsername" required autocomplete="username" placeholder="admin" />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" required autocomplete="current-password"
+                placeholder="Enter admin password" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+              <span>Sign In to Dashboard</span>
+              <i class="fa-solid fa-lock-open"></i>
+            </button>
+
+            <div class="form-error hidden" id="loginError">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span id="loginErrorText">Invalid credentials.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard View -->
+      <section id="dashboardSection" class="admin-dashboard hidden">
+        <div class="admin-header-bar">
+          <div>
+            <span class="tagline">LIVE DATABASE RECORDS</span>
+            <h1 class="admin-title">Registrations &amp; Inquiries Dashboard</h1>
+          </div>
+          <div class="admin-user-pill" id="adminUserLabel">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Signed in as admin</span>
+          </div>
+        </div>
+
+        <!-- KPI Stats Grid -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <span class="asc-label">Total Registrations</span>
+            <strong class="asc-value" id="statTotalReg">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span class="asc-label">GenAI 2027 Course</span>
+            <strong class="asc-value text-cyan" id="statGenai">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span class="asc-label">6-Month Internship</span>
+            <strong class="asc-value text-purple" id="statInternship">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span class="asc-label">Pending Follow-up</span>
+            <strong class="asc-value text-amber" id="statPending">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span class="asc-label">Project Inquiries</span>
+            <strong class="asc-value text-green" id="statInquiries">0</strong>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-tab="registrations">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Program Registrations</span>
+            <span class="filter-count" id="tabRegCount">0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="inquiries">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>Contact Inquiries</span>
+            <span class="filter-count" id="tabInqCount">0</span>
+          </button>
+        </div>
+
+        <!-- Registrations Panel -->
+        <div id="registrationsPanel" class="admin-panel">
+          <div class="admin-toolbar">
+            <div class="toolbar-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="regSearchInput"
+                placeholder="Search by Reg ID, name, email, phone, college or city..." />
+            </div>
+
+            <div class="toolbar-filters">
+              <select id="regProgramFilter" aria-label="Filter by program">
+                <option value="all">All Programs</option>
+                <option value="genai-2027">GenAI 2027 Course</option>
+                <option value="internship-java-fullstack">6-Month Internship</option>
+              </select>
+
+              <select id="regStatusFilter" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="contacted">Contacted</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshRegBtn">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Refresh</span>
+              </button>
+
+              <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">
+                <i class="fa-solid fa-file-csv"></i>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Reg Code</th>
+                  <th>Applicant</th>
+                  <th>Program &amp; Tier</th>
+                  <th>College &amp; Degree</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="registrationsTableBody">
+                <tr>
+                  <td colspan="7" class="table-empty">Loading registrations...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inquiries Panel -->
+        <div id="inquiriesPanel" class="admin-panel hidden">
+          <div class="admin-toolbar">
+            <div class="toolbar-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="inqSearchInput" placeholder="Search inquiries by name, email, phone or message..." />
+            </div>
+
+            <div class="toolbar-filters">
+              <select id="inqStatusFilter" aria-label="Filter inquiries by status">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="replied">Replied</option>
+              </select>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshInqBtn">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Category</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Received</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inquiriesTableBody">
+                <tr>
+                  <td colspan="6" class="table-empty">Loading inquiries...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Registration Detail & Edit Modal -->
+  <div class="admin-modal hidden" id="regDetailModal" aria-hidden="true">
+    <div class="admin-modal-backdrop" id="modalBackdrop"></div>
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <div>
+          <span class="reg-code-chip" id="modalRegCode">RO-GENAI-0001</span>
+          <h3 id="modalApplicantName">Applicant Name</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <div class="modal-detail-grid" id="modalDetailGrid"></div>
+
+        <div class="form-group">
+          <label for="modalStatusSelect">Registration Status</label>
+          <select id="modalStatusSelect">
+            <option value="pending">Pending</option>
+            <option value="contacted">Contacted</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="modalAdminNotes">Admin Internal Notes (Payment / Batch / Follow-up)</label>
+          <textarea id="modalAdminNotes" rows="3"
+            placeholder="e.g. Fee received via UPI, added to GenAI Dec 2026 WhatsApp group..."></textarea>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-danger btn-sm" id="modalDeleteBtn">
+          <i class="fa-solid fa-trash"></i>
+          <span>Delete</span>
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="modalCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="modalSaveBtn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>
