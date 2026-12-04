@@ -1,9 +1,7 @@
-import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {
-  getDb,
   PROGRAMS,
   createRegistration,
   listRegistrations,
@@ -13,16 +11,18 @@ import {
   listInquiries,
   updateInquiryStatus,
   deleteInquiry,
-  getDashboardStats
+  getDashboardStats,
+  getStorageMode
 } from './db.js';
 
-const ROOT_DIR = process.cwd();
+const COOKIE_NAME = 'ro_admin_session';
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Load key=value pairs from .env into process.env if not already defined.
  */
-function loadEnvFile() {
-  const envPath = path.join(ROOT_DIR, '.env');
+export function loadEnvFile(rootDir = process.cwd()) {
+  const envPath = path.join(rootDir, '.env');
   if (!fs.existsSync(envPath)) return;
 
   const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
@@ -44,39 +44,15 @@ function loadEnvFile() {
 
 loadEnvFile();
 
-const PORT = Number(process.env.PORT || 3000);
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'rosoftwares@2026';
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const COOKIE_NAME = 'ro_admin_session';
-const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
-
-const MIME_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
-  '.csv': 'text/csv; charset=utf-8'
-};
-
-const PUBLIC_FILES = new Set([
-  'index.html',
-  'admin.html',
-  'style.css',
-  'script.js',
-  'admin.js',
-  'ROLogo.jpeg',
-  'hero-studio.jpg',
-  'REHAN PROFILE.jpg'
-]);
-
-const PUBLIC_DIRS = ['projects/', 'Team/'];
+function getAuthConfig() {
+  const username = process.env.ADMIN_USERNAME || 'admin';
+  const password = process.env.ADMIN_PASSWORD || 'rosoftwares@2026';
+  const secret = process.env.SESSION_SECRET || crypto
+    .createHash('sha256')
+    .update(`${username}:${password}:${process.env.VERCEL_PROJECT_ID || 'ro-softwares-session'}`)
+    .digest('hex');
+  return { username, password, secret };
+}
 
 function timingSafeTextEqual(a, b) {
   const bufA = Buffer.from(String(a), 'utf8');
@@ -86,12 +62,13 @@ function timingSafeTextEqual(a, b) {
 }
 
 function signSessionToken(username) {
+  const { secret } = getAuthConfig();
   const payload = {
     u: username,
     exp: Date.now() + SESSION_TTL_MS
   };
   const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(encoded).digest('base64url');
+  const sig = crypto.createHmac('sha256', secret).update(encoded).digest('base64url');
   return `${encoded}.${sig}`;
 }
 
@@ -100,7 +77,8 @@ function verifySessionToken(token) {
   const parts = token.split('.');
   if (parts.length !== 2) return null;
   const [encoded, sig] = parts;
-  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(encoded).digest('base64url');
+  const { secret } = getAuthConfig();
+  const expectedSig = crypto.createHmac('sha256', secret).update(encoded).digest('base64url');
   if (!timingSafeTextEqual(sig, expectedSig)) return null;
 
   try {
@@ -130,7 +108,13 @@ function getAuthenticatedAdmin(req) {
   return verifySessionToken(cookies[COOKIE_NAME]);
 }
 
-function sendJson(res, statusCode, data, extraHeaders = {}) {
+function buildSessionCookie(tokenValue, maxAgeSec, req) {
+  const isHttps = req.headers['x-forwarded-proto'] === 'https' || Boolean(process.env.VERCEL);
+  const secureFlag = isHttps ? '; Secure' : '';
+  return `${COOKIE_NAME}=${encodeURIComponent(tokenValue)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSec}${secureFlag}`;
+}
+
+export function sendJson(res, statusCode, data, extraHeaders = {}) {
   const body = JSON.stringify(data);
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
@@ -140,7 +124,22 @@ function sendJson(res, statusCode, data, extraHeaders = {}) {
   res.end(body);
 }
 
-function readJsonBody(req, maxBytes = 64 * 1024) {
+async function readJsonBody(req, maxBytes = 64 * 1024) {
+  // Vercel's Node runtime may pre-parse req.body before invoking the handler
+  if (req.body !== undefined) {
+    if (typeof req.body === 'object' && req.body !== null && !Buffer.isBuffer(req.body)) {
+      return req.body;
+    }
+    const raw = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body || '');
+    if (!raw.trim()) return {};
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      throw new Error('Invalid JSON payload.');
+    }
+  }
+
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -188,7 +187,6 @@ function isValidPhone(phone) {
 
 function escapeCsvCell(value) {
   let str = value === null || value === undefined ? '' : String(value);
-  // Neutralize spreadsheet formula triggers
   if (/^[=+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }
@@ -198,46 +196,13 @@ function escapeCsvCell(value) {
   return str;
 }
 
-function serveStaticFile(res, urlPath) {
-  let relPath = decodeURIComponent(urlPath).replace(/^\/+/, '');
-  if (relPath === '') relPath = 'index.html';
-  if (relPath === 'admin') relPath = 'admin.html';
-
-  const isAllowedFile = PUBLIC_FILES.has(relPath);
-  const isAllowedDir = PUBLIC_DIRS.some((dir) => relPath.startsWith(dir));
-
-  if (!isAllowedFile && !isAllowedDir) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not Found');
-    return;
-  }
-
-  const resolved = path.resolve(ROOT_DIR, relPath);
-  if (!resolved.startsWith(ROOT_DIR + path.sep)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Forbidden');
-    return;
-  }
-
-  fs.readFile(resolved, (err, content) => {
-    if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not Found');
-      return;
-    }
-    const ext = path.extname(resolved).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
-    res.end(content);
-  });
-}
-
-async function handleApi(req, res, parsedUrl) {
+export async function handleApi(req, res, parsedUrl) {
   const { pathname, searchParams } = parsedUrl;
   const method = req.method || 'GET';
 
   if (method === 'GET' && pathname === '/api/health') {
-    return sendJson(res, 200, { ok: true, status: 'healthy' });
+    const storageMode = await getStorageMode();
+    return sendJson(res, 200, { ok: true, status: 'healthy', storage_mode: storageMode });
   }
 
   // Public: Create Course or Internship Registration
@@ -279,7 +244,7 @@ async function handleApi(req, res, parsedUrl) {
     }
 
     try {
-      const registration = createRegistration({
+      const registration = await createRegistration({
         program,
         full_name: fullName,
         email,
@@ -291,7 +256,7 @@ async function handleApi(req, res, parsedUrl) {
         notes
       });
       return sendJson(res, 201, { ok: true, registration });
-    } catch (err) {
+    } catch {
       return sendJson(res, 500, { ok: false, error: 'Unable to save registration right now.' });
     }
   }
@@ -321,7 +286,7 @@ async function handleApi(req, res, parsedUrl) {
       return sendJson(res, 400, { ok: false, error: 'Please describe your project inquiry.' });
     }
 
-    const inquiry = createInquiry({
+    const inquiry = await createInquiry({
       name,
       email,
       phone,
@@ -342,19 +307,20 @@ async function handleApi(req, res, parsedUrl) {
 
     const username = cleanStr(body.username, 100);
     const password = String(body.password || '');
+    const auth = getAuthConfig();
 
-    if (!timingSafeTextEqual(username, ADMIN_USERNAME) || !timingSafeTextEqual(password, ADMIN_PASSWORD)) {
+    if (!timingSafeTextEqual(username, auth.username) || !timingSafeTextEqual(password, auth.password)) {
       return sendJson(res, 401, { ok: false, error: 'Invalid username or password.' });
     }
 
     const token = signSessionToken(username);
-    const cookie = `${COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`;
+    const cookie = buildSessionCookie(token, Math.floor(SESSION_TTL_MS / 1000), req);
     return sendJson(res, 200, { ok: true, user: { username } }, { 'Set-Cookie': cookie });
   }
 
   // Admin Logout
   if (method === 'POST' && pathname === '/api/admin/logout') {
-    const cookie = `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`;
+    const cookie = buildSessionCookie('', 0, req);
     return sendJson(res, 200, { ok: true }, { 'Set-Cookie': cookie });
   }
 
@@ -376,11 +342,11 @@ async function handleApi(req, res, parsedUrl) {
     }
 
     if (method === 'GET' && pathname === '/api/admin/stats') {
-      return sendJson(res, 200, { ok: true, stats: getDashboardStats() });
+      return sendJson(res, 200, { ok: true, stats: await getDashboardStats() });
     }
 
     if (method === 'GET' && pathname === '/api/admin/registrations') {
-      const registrations = listRegistrations({
+      const registrations = await listRegistrations({
         program: searchParams.get('program') || 'all',
         status: searchParams.get('status') || 'all',
         search: searchParams.get('search') || ''
@@ -389,7 +355,7 @@ async function handleApi(req, res, parsedUrl) {
     }
 
     if (method === 'GET' && pathname === '/api/admin/registrations/export') {
-      const rows = listRegistrations({
+      const rows = await listRegistrations({
         program: searchParams.get('program') || 'all',
         status: searchParams.get('status') || 'all',
         search: searchParams.get('search') || ''
@@ -448,7 +414,7 @@ async function handleApi(req, res, parsedUrl) {
           return sendJson(res, 400, { ok: false, error: err.message });
         }
         try {
-          const updated = updateRegistration(id, {
+          const updated = await updateRegistration(id, {
             status: body.status !== undefined ? cleanStr(body.status, 30) : undefined,
             admin_notes: body.admin_notes !== undefined ? cleanStr(body.admin_notes, 2000) : undefined
           });
@@ -460,14 +426,14 @@ async function handleApi(req, res, parsedUrl) {
       }
 
       if (method === 'DELETE') {
-        const deleted = deleteRegistration(id);
+        const deleted = await deleteRegistration(id);
         if (!deleted) return sendJson(res, 404, { ok: false, error: 'Registration not found.' });
         return sendJson(res, 200, { ok: true });
       }
     }
 
     if (method === 'GET' && pathname === '/api/admin/inquiries') {
-      const inquiries = listInquiries({
+      const inquiries = await listInquiries({
         status: searchParams.get('status') || 'all',
         search: searchParams.get('search') || ''
       });
@@ -485,7 +451,7 @@ async function handleApi(req, res, parsedUrl) {
           return sendJson(res, 400, { ok: false, error: err.message });
         }
         try {
-          const updated = updateInquiryStatus(id, cleanStr(body.status, 30));
+          const updated = await updateInquiryStatus(id, cleanStr(body.status, 30));
           if (!updated) return sendJson(res, 404, { ok: false, error: 'Inquiry not found.' });
           return sendJson(res, 200, { ok: true, inquiry: updated });
         } catch (err) {
@@ -494,7 +460,7 @@ async function handleApi(req, res, parsedUrl) {
       }
 
       if (method === 'DELETE') {
-        const deleted = deleteInquiry(id);
+        const deleted = await deleteInquiry(id);
         if (!deleted) return sendJson(res, 404, { ok: false, error: 'Inquiry not found.' });
         return sendJson(res, 200, { ok: true });
       }
@@ -502,38 +468,4 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   return sendJson(res, 404, { ok: false, error: 'API endpoint not found.' });
-}
-
-export function createServer() {
-  getDb();
-
-  return http.createServer(async (req, res) => {
-    try {
-      const parsedUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-      if (parsedUrl.pathname.startsWith('/api/')) {
-        await handleApi(req, res, parsedUrl);
-        return;
-      }
-
-      if (req.method !== 'GET' && req.method !== 'HEAD') {
-        res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Method Not Allowed');
-        return;
-      }
-
-      serveStaticFile(res, parsedUrl.pathname);
-    } catch (err) {
-      sendJson(res, 500, { ok: false, error: 'Internal server error.' });
-    }
-  });
-}
-
-// Start server when run directly
-const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
-if (isDirectRun) {
-  const server = createServer();
-  server.listen(PORT, () => {
-    console.log(`RO Softwares server running at http://localhost:${PORT}`);
-    console.log(`Admin Panel available at http://localhost:${PORT}/admin`);
-  });
 }

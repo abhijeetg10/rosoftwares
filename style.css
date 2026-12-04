@@ -2564,6 +2564,33 @@ input:focus, select:focus, textarea:focus {
   color: var(--cyan-primary);
 }
 
+.storage-warning-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.storage-warning-banner i {
+  color: #f59e0b;
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+
+.storage-warning-banner code {
+  background: var(--bg-surface);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
 .admin-stats-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

@@ -46,18 +46,25 @@ Official website and digital showcase for **RO Softwares** — an agile product 
 
 ---
 
-## 💻 Local Development
+## 💻 Local Development & Vercel Deployment
 
-Requires **Node.js 22.5+** (built-in SQLite via `node:sqlite`, zero external npm install required).
+Requires **Node.js 20+** (built-in `node:sqlite` locally on Node 22.5+, and Turso HTTP cloud SQLite on Vercel).
 
 ```bash
-# Start the website, SQLite database & Admin Portal
+# Start the local website, SQLite database & Admin Portal
 npm start
 ```
 
 - **Main Website:** `http://localhost:3000`
 - **Admin Panel:** `http://localhost:3000/admin` (default credentials: `admin` / `rosoftwares@2026`, configurable via `.env` — see `.env.example`)
-- **Database File:** Automatically created at `data/ro_softwares.db`
+- **Local Database File:** Automatically created at `data/ro_softwares.db`
+
+### Deploying on Vercel
+- Static files (`index.html`, `admin.html`, assets) are served directly from Vercel CDN, while `/api/*` routes are handled by `api/index.js` via `vercel.json`.
+- For persistent cloud database storage across serverless invocations on Vercel, set these Environment Variables in your Vercel project settings:
+  - `ADMIN_USERNAME` and `ADMIN_PASSWORD`
+  - `SESSION_SECRET`
+  - `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (from [Turso](https://turso.tech))
 
 ---
 

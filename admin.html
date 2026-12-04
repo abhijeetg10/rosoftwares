@@ -93,6 +93,16 @@
           </div>
         </div>
 
+        <!-- Storage Mode Banner (Shown on Vercel when Turso Cloud DB is not yet attached) -->
+        <div class="storage-warning-banner hidden" id="storageWarningBanner">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Temporary Serverless Storage Active:</strong> Records are currently saved to ephemeral
+            <code>/tmp</code> storage on Vercel. Add <code>TURSO_DATABASE_URL</code> and
+            <code>TURSO_AUTH_TOKEN</code> in Vercel Environment Variables to persist registrations permanently in the cloud.
+          </div>
+        </div>
+
         <!-- KPI Stats Grid -->
         <div class="admin-stats-grid">
           <div class="admin-stat-card">

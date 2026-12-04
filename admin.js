@@ -139,6 +139,12 @@ document.addEventListener('DOMContentLoaded', () => {
       statInquiries.textContent = s.total_inquiries;
       tabRegCount.textContent = s.total_registrations;
       tabInqCount.textContent = s.total_inquiries;
+
+      const storageBanner = document.getElementById('storageWarningBanner');
+      if (storageBanner) {
+        const isTmp = s.storage_mode === 'tmp-sqlite' || s.storage_mode === 'tmp-json';
+        storageBanner.classList.toggle('hidden', !isTmp);
+      }
     } catch {
       // Handled by apiFetch
     }
