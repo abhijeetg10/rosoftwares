@@ -4,7 +4,7 @@
   "description": "RO Softwares official website, course & internship registration platform, SQLite/Turso database, and admin dashboard.",
   "type": "module",
   "scripts": {
-    "start": "node --no-warnings local-server.js",
-    "dev": "node --no-warnings --watch local-server.js"
+    "start": "node --no-warnings lib/local-server.js",
+    "dev": "node --no-warnings --watch lib/local-server.js"
   }
 }

@@ -1,4 +1,4 @@
-import { handleApi, sendJson } from '../app.js';
+import { handleApi, sendJson } from '../lib/router.js';
 
 export default async function handler(req, res) {
   try {
