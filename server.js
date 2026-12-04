@@ -1,9 +1,10 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { handleApi, sendJson } from './router.js';
+import { fileURLToPath } from 'node:url';
+import { handleApi, sendJson } from './lib/router.js';
 
-const ROOT_DIR = process.cwd();
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
 
 const MIME_TYPES = {
@@ -33,6 +34,20 @@ const PUBLIC_FILES = new Set([
 
 const PUBLIC_DIRS = ['projects/', 'Team/'];
 
+function resolveStaticPath(relPath) {
+  const candidates = [
+    path.resolve(process.cwd(), relPath),
+    path.resolve(MODULE_DIR, relPath)
+  ];
+
+  for (const candidate of candidates) {
+    const base = candidate.startsWith(process.cwd() + path.sep) ? process.cwd() : MODULE_DIR;
+    if (!candidate.startsWith(base + path.sep)) continue;
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
 function serveStaticFile(res, urlPath) {
   let relPath = decodeURIComponent(urlPath).replace(/^\/+/, '');
   if (relPath === '') relPath = 'index.html';
@@ -47,10 +62,10 @@ function serveStaticFile(res, urlPath) {
     return;
   }
 
-  const resolved = path.resolve(ROOT_DIR, relPath);
-  if (!resolved.startsWith(ROOT_DIR + path.sep)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Forbidden');
+  const resolved = resolveStaticPath(relPath);
+  if (!resolved) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not Found');
     return;
   }
 
@@ -70,7 +85,9 @@ function serveStaticFile(res, urlPath) {
 export function createServer() {
   return http.createServer(async (req, res) => {
     try {
-      const parsedUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+      const proto = req.headers['x-forwarded-proto'] || 'http';
+      const parsedUrl = new URL(req.url || '/', `${proto}://${req.headers.host || 'localhost'}`);
+
       if (parsedUrl.pathname.startsWith('/api/')) {
         await handleApi(req, res, parsedUrl);
         return;
@@ -89,11 +106,14 @@ export function createServer() {
   });
 }
 
-const isDirectRun = process.argv[1] &&
-  path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const server = createServer();
+export default server;
+
+const isDirectRun = !process.env.VERCEL &&
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (isDirectRun) {
-  const server = createServer();
   server.listen(PORT, () => {
     console.log(`RO Softwares server running at http://localhost:${PORT}`);
     console.log(`Admin Panel available at http://localhost:${PORT}/admin`);

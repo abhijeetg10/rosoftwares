@@ -60,7 +60,7 @@ npm start
 - **Local Database File:** Automatically created at `data/ro_softwares.db`
 
 ### Deploying on Vercel
-- Static files (`index.html`, `admin.html`, assets) are served directly from Vercel CDN, while `/api/*` routes are handled by `api/index.js` via `vercel.json`.
+- `server.js` is configured as the Vercel Node.js server entrypoint (`"main": "server.js"` in `package.json`) with static assets bundled via `vercel.json`.
 - For persistent cloud database storage across serverless invocations on Vercel, set these Environment Variables in your Vercel project settings:
   - `ADMIN_USERNAME` and `ADMIN_PASSWORD`
   - `SESSION_SECRET`
