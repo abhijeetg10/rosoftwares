@@ -28,7 +28,6 @@ const PUBLIC_FILES = new Set([
   'style.css',
   'script.js',
   'admin.js',
-  'favicon.svg',
   'ROLogo.jpeg',
   'hero-studio.jpg',
   'REHAN PROFILE.jpg'
@@ -55,7 +54,7 @@ function serveStaticFile(res, urlPath) {
   if (relPath === '') relPath = 'index.html';
   if (relPath === 'programs') relPath = 'programs.html';
   if (relPath === 'admin') relPath = 'admin.html';
-  if (relPath === 'favicon.ico') relPath = 'favicon.svg';
+  if (relPath === 'favicon.ico') relPath = 'ROLogo.jpeg';
 
   const isAllowedFile = PUBLIC_FILES.has(relPath);
   const isAllowedDir = PUBLIC_DIRS.some((dir) => relPath.startsWith(dir));
