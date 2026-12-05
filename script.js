@@ -220,8 +220,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const jdbcRollNoInput = document.getElementById('regJdbcRollNo');
   const jdbcDiscountAmount = document.getElementById('jdbcDiscountAmount');
   const internshipFinalFee = document.getElementById('internshipFinalFee');
+  const regEnrollmentType = document.getElementById('regEnrollmentType');
+  const genaiFinalFee = document.getElementById('genaiFinalFee');
   const programRadios = document.querySelectorAll('input[name="program"]');
   const selectProgramBtns = document.querySelectorAll('.select-program-btn');
+  const openRegisterBtns = document.querySelectorAll('[data-open-register]');
+  const registerModal = document.getElementById('registerModal');
+  const registerModalBody = document.getElementById('registerModalBody');
+  const registerModalBackdrop = document.getElementById('registerModalBackdrop');
+  const registerModalCloseBtn = document.getElementById('registerModalCloseBtn');
+  const registerModalTitle = document.getElementById('registerModalTitle');
+  const registerModalSub = document.getElementById('registerModalSub');
+  const regInlineMount = document.getElementById('regInlineMount');
+  const regFormCard = document.getElementById('regFormCard');
+  let lastRegTriggerEl = null;
+
+  function syncGenaiFee() {
+    if (!genaiFinalFee || !regEnrollmentType) return;
+    genaiFinalFee.textContent = regEnrollmentType.value === 'group_10_plus' ? '₹799 / student' : '₹999';
+  }
+
+  function syncModalHeading(selectedProgram) {
+    if (!registerModalTitle || !registerModalSub) return;
+    if (selectedProgram === 'internship-java-fullstack') {
+      registerModalTitle.textContent = 'Register for 6-Month Internship';
+      registerModalSub.textContent = 'RecPro Java Full Stack Industrial Internship (₹7,500 • ₹6,375 JDBC Batch)';
+    } else {
+      registerModalTitle.textContent = 'Register for GenAI 2027';
+      registerModalSub.textContent = '10-day live online Generative AI Crash Course (₹999 Individual • ₹799 Group)';
+    }
+  }
 
   function syncJdbcDiscount() {
     const isInternship = !internshipBatchGroup?.classList.contains('hidden');
@@ -246,7 +274,59 @@ document.addEventListener('DOMContentLoaded', () => {
     if (internshipBatchGroup) {
       internshipBatchGroup.classList.toggle('hidden', selectedProgram !== 'internship-java-fullstack');
     }
+    syncGenaiFee();
     syncJdbcDiscount();
+    syncModalHeading(selectedProgram);
+  }
+
+  function openRegisterModal(targetProgram, triggerEl) {
+    if (targetProgram) {
+      const targetRadio = document.querySelector(`input[name="program"][value="${targetProgram}"]`);
+      if (targetRadio) targetRadio.checked = true;
+    }
+    syncProgramFields();
+
+    if (!registerModal || !registerModalBody || !regFormCard) {
+      const registerSection = document.getElementById('register');
+      if (registerSection) {
+        registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
+    lastRegTriggerEl = triggerEl || document.activeElement;
+    if (!registerModalBody.contains(regFormCard)) {
+      registerModalBody.appendChild(regFormCard);
+    }
+    registerModalBody.scrollTop = 0;
+    registerModal.classList.add('active');
+    registerModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    const nameInput = document.getElementById('regFullName');
+    if (nameInput) {
+      setTimeout(() => nameInput.focus({ preventScroll: true }), 180);
+    } else if (registerModalCloseBtn) {
+      registerModalCloseBtn.focus();
+    }
+  }
+
+  function closeRegisterModal() {
+    if (!registerModal || !registerModal.classList.contains('active')) return;
+    registerModal.classList.remove('active');
+    registerModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+
+    if (regInlineMount && regFormCard && !regInlineMount.contains(regFormCard)) {
+      regInlineMount.appendChild(regFormCard);
+    }
+    if (lastRegTriggerEl && typeof lastRegTriggerEl.focus === 'function') {
+      lastRegTriggerEl.focus();
+    }
+  }
+
+  if (regEnrollmentType) {
+    regEnrollmentType.addEventListener('change', syncGenaiFee);
   }
 
   if (isJdbcCheckbox) {
@@ -267,23 +347,21 @@ document.addEventListener('DOMContentLoaded', () => {
   syncProgramFields();
 
   selectProgramBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetProgram = btn.getAttribute('data-program');
-      const targetRadio = document.querySelector(`input[name="program"][value="${targetProgram}"]`);
-      if (targetRadio) {
-        targetRadio.checked = true;
-        syncProgramFields();
-      }
-      const registerSection = document.getElementById('register');
-      if (registerSection) {
-        registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      const nameInput = document.getElementById('regFullName');
-      if (nameInput) {
-        setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
-      }
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openRegisterModal(btn.getAttribute('data-program'), btn);
     });
   });
+
+  openRegisterBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openRegisterModal(btn.getAttribute('data-open-register'), btn);
+    });
+  });
+
+  if (registerModalCloseBtn) registerModalCloseBtn.addEventListener('click', closeRegisterModal);
+  if (registerModalBackdrop) registerModalBackdrop.addEventListener('click', closeRegisterModal);
 
   if (regForm && regSubmitBtn) {
     const regFullName = document.getElementById('regFullName');
@@ -513,6 +591,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (lightboxNext) lightboxNext.addEventListener('click', () => stepLightbox(1));
 
   window.addEventListener('keydown', (e) => {
+    if (registerModal && registerModal.classList.contains('active')) {
+      if (e.key === 'Escape') {
+        closeRegisterModal();
+      }
+      return;
+    }
+
     if (lightbox && lightbox.classList.contains('active')) {
       if (e.key === 'Escape') {
         closeLightbox();

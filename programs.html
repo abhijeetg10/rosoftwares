@@ -354,152 +354,193 @@
             </div>
           </div>
 
-          <div class="card form-card">
-            <form id="registrationForm" novalidate>
-              <h3>Program Registration Form</h3>
-              <p class="form-sub">Complete all required fields (*) to submit your registration.</p>
-
-              <div class="form-group">
-                <label>Select Program *</label>
-                <div class="program-radio-group">
-                  <label class="program-radio-option">
-                    <input type="radio" name="program" value="genai-2027" checked />
-                    <span class="pro-content">
-                      <span class="pro-title">GenAI 2027 Course</span>
-                      <span class="pro-sub" data-start-date="2026-12-15" data-date-label="10 Days &bull; Starts 15 Dec 2026 &bull; &#8377;999 / &#8377;799">
-                        10 Days &bull; Starts 15 Dec 2026 &bull; &#8377;999 / &#8377;799
-                      </span>
-                    </span>
-                  </label>
-                  <label class="program-radio-option">
-                    <input type="radio" name="program" value="internship-java-fullstack" />
-                    <span class="pro-content">
-                      <span class="pro-title">6-Month Internship</span>
-                      <span class="pro-sub">Remote &bull; &#8377;7,500 (&#8377;6,375 JDBC)</span>
-                    </span>
-                  </label>
+          <div id="regInlineMount">
+            <div class="card form-card reg-form-card" id="regFormCard">
+              <div class="reg-card-banner">
+                <div>
+                  <h3>Program Registration Form</h3>
+                  <p class="form-sub">Complete all required fields (*) to reserve your seat.</p>
                 </div>
+                <span class="reg-secure-pill">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+                  <span>Instant Reg ID</span>
+                </span>
               </div>
 
-              <!-- GenAI Fee Tier Option -->
-              <div class="form-group" id="enrollmentTypeGroup">
-                <label for="regEnrollmentType">Enrollment Type (GenAI 2027) *</label>
-                <select id="regEnrollmentType" name="enrollment_type">
-                  <option value="individual">Individual Enrollment — &#8377;999</option>
-                  <option value="group_10_plus">Group of 10+ Students — &#8377;799 per student</option>
-                </select>
-              </div>
+              <div class="reg-form-body">
+                <form id="registrationForm" novalidate>
+                  <div class="reg-block">
+                    <div class="reg-block-title">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                      <span>1. Program &amp; Fee Plan</span>
+                    </div>
 
-              <!-- Internship JDBC Batch Discount & Fee Breakdown -->
-              <div class="jdbc-discount-box hidden" id="internshipBatchGroup">
-                <div class="form-group">
-                  <label class="jdbc-checkbox-row">
-                    <input type="checkbox" id="regIsJdbcBatch" />
-                    <span>
-                      <strong>I am a JDBC Batch Student</strong>
-                      <small>Apply 15% JDBC Batch Discount (&#8377;1,125 off &#8377;7,500 &rarr; &#8377;6,375)</small>
-                    </span>
-                  </label>
-                </div>
+                    <div class="form-group">
+                      <label>Select Program *</label>
+                      <div class="program-radio-group">
+                        <label class="program-radio-option">
+                          <input type="radio" name="program" value="genai-2027" checked />
+                          <span class="pro-content">
+                            <span class="pro-top-row">
+                              <span class="pro-title">GenAI 2027 Course</span>
+                              <span class="pro-check-dot" aria-hidden="true"></span>
+                            </span>
+                            <span class="pro-sub" data-start-date="2026-12-15" data-date-label="10 Days &bull; Starts 15 Dec 2026">
+                              10 Days &bull; Starts 15 Dec 2026
+                            </span>
+                            <span class="pro-fee-badge">&#8377;999 / &#8377;799 Group</span>
+                          </span>
+                        </label>
+                        <label class="program-radio-option">
+                          <input type="radio" name="program" value="internship-java-fullstack" />
+                          <span class="pro-content">
+                            <span class="pro-top-row">
+                              <span class="pro-title">6-Month Internship</span>
+                              <span class="pro-check-dot" aria-hidden="true"></span>
+                            </span>
+                            <span class="pro-sub">Remote &bull; Java Full Stack</span>
+                            <span class="pro-fee-badge">&#8377;7,500 (&#8377;6,375 JDBC)</span>
+                          </span>
+                        </label>
+                      </div>
+                    </div>
 
-                <div class="form-row hidden" id="jdbcFieldsGroup">
-                  <div class="form-group">
-                    <label for="regJdbcBatchName">JDBC Batch Name *</label>
-                    <input type="text" id="regJdbcBatchName" placeholder="e.g. JDBC Batch 01 / Morning" />
-                    <span class="field-error" id="jdbcBatchError">Please enter your JDBC batch name.</span>
+                    <!-- GenAI Fee Tier Option -->
+                    <div class="form-group" id="enrollmentTypeGroup">
+                      <label for="regEnrollmentType">Enrollment Type (GenAI 2027) *</label>
+                      <select id="regEnrollmentType" name="enrollment_type">
+                        <option value="individual">Individual Enrollment — &#8377;999</option>
+                        <option value="group_10_plus">Group of 10+ Students — &#8377;799 per student</option>
+                      </select>
+                      <div class="genai-fee-summary">
+                        <span>Payable Program Fee</span>
+                        <strong id="genaiFinalFee">&#8377;999</strong>
+                      </div>
+                    </div>
+
+                    <!-- Internship JDBC Batch Discount & Fee Breakdown -->
+                    <div class="jdbc-discount-box hidden" id="internshipBatchGroup">
+                      <div class="form-group">
+                        <label class="jdbc-checkbox-row">
+                          <input type="checkbox" id="regIsJdbcBatch" />
+                          <span>
+                            <strong>I am a JDBC Batch Student</strong>
+                            <small>Apply 15% JDBC Batch Discount (&#8377;1,125 off &#8377;7,500 &rarr; &#8377;6,375)</small>
+                          </span>
+                        </label>
+                      </div>
+
+                      <div class="form-row hidden" id="jdbcFieldsGroup">
+                        <div class="form-group">
+                          <label for="regJdbcBatchName">JDBC Batch Name *</label>
+                          <input type="text" id="regJdbcBatchName" placeholder="e.g. JDBC Batch 01 / Morning" />
+                          <span class="field-error" id="jdbcBatchError">Please enter your JDBC batch name.</span>
+                        </div>
+                        <div class="form-group">
+                          <label for="regJdbcRollNo">JDBC Roll Number *</label>
+                          <input type="text" id="regJdbcRollNo" placeholder="e.g. JDBC-104" />
+                          <span class="field-error" id="jdbcRollError">Please enter your JDBC roll number.</span>
+                        </div>
+                      </div>
+
+                      <div class="fee-breakdown-box" id="internshipFeeSummary">
+                        <div class="fb-row">
+                          <span>Overall Internship Fee</span>
+                          <strong>&#8377;7,500</strong>
+                        </div>
+                        <div class="fb-row discount" id="jdbcDiscountRow">
+                          <span>JDBC Batch Discount (15%)</span>
+                          <strong id="jdbcDiscountAmount">- &#8377;0</strong>
+                        </div>
+                        <div class="fb-divider"></div>
+                        <div class="fb-row total">
+                          <span>Payable Fee</span>
+                          <strong id="internshipFinalFee">&#8377;7,500</strong>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="form-group">
-                    <label for="regJdbcRollNo">JDBC Roll Number *</label>
-                    <input type="text" id="regJdbcRollNo" placeholder="e.g. JDBC-104" />
-                    <span class="field-error" id="jdbcRollError">Please enter your JDBC roll number.</span>
+
+                  <div class="reg-block">
+                    <div class="reg-block-title">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                      <span>2. Student Details</span>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="regFullName">Full Name *</label>
+                        <input type="text" id="regFullName" required placeholder="e.g. Aarav Patil" autocomplete="name" />
+                        <span class="field-error" id="regFullNameError">Please enter your full name.</span>
+                      </div>
+                      <div class="form-group">
+                        <label for="regPhone">WhatsApp / Phone *</label>
+                        <input type="tel" id="regPhone" required placeholder="+91 98765 43210" autocomplete="tel" />
+                        <span class="field-error" id="regPhoneError">Please enter a valid 10-digit phone number.</span>
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="regEmail">Email Address *</label>
+                        <input type="email" id="regEmail" required placeholder="aarav@example.com" autocomplete="email" />
+                        <span class="field-error" id="regEmailError">Please enter a valid email address.</span>
+                      </div>
+                      <div class="form-group">
+                        <label for="regCity">Location</label>
+                        <input type="text" id="regCity" value="Remote Location" placeholder="Remote Location" />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="regCollege">College / University / Company *</label>
+                        <input type="text" id="regCollege" required placeholder="e.g. XYZ College of Engineering" />
+                        <span class="field-error" id="regCollegeError">Please enter your college or organization.</span>
+                      </div>
+                      <div class="form-group">
+                        <label for="regQualification">Degree &amp; Current Status *</label>
+                        <select id="regQualification" required>
+                          <option value="">Select qualification...</option>
+                          <option value="Engineering (B.E / B.Tech)">Engineering (B.E / B.Tech)</option>
+                          <option value="BCA">BCA</option>
+                          <option value="MCA">MCA</option>
+                          <option value="B.Sc / M.Sc (CS / IT)">B.Sc / M.Sc (CS / IT)</option>
+                          <option value="Graduate / Job Seeker">Graduate / Job Seeker</option>
+                          <option value="Working Professional">Working Professional</option>
+                          <option value="Other">Other</option>
+                        </select>
+                        <span class="field-error" id="regQualificationError">Please select your qualification.</span>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="regNotes">Additional Notes / Group Details (Optional)</label>
+                      <textarea id="regNotes" rows="3"
+                        placeholder="Share your current year, group count (if group enrollment), or questions..."></textarea>
+                    </div>
                   </div>
-                </div>
 
-                <div class="fee-breakdown-box" id="internshipFeeSummary">
-                  <div class="fb-row">
-                    <span>Overall Internship Fee</span>
-                    <strong>&#8377;7,500</strong>
+                  <div class="reg-submit-row">
+                    <button type="submit" class="btn btn-primary btn-block" id="regSubmitBtn">
+                      <span>Complete Registration</span>
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                    </button>
+                    <p class="reg-submit-note">Instant reference ID generated upon submission. No payment charged on this step.</p>
                   </div>
-                  <div class="fb-row discount" id="jdbcDiscountRow">
-                    <span>JDBC Batch Discount (15%)</span>
-                    <strong id="jdbcDiscountAmount">- &#8377;0</strong>
+
+                  <div class="form-feedback hidden" id="regFeedback" role="status" aria-live="polite">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                    <div id="regFeedbackText">Registration submitted successfully.</div>
                   </div>
-                  <div class="fb-divider"></div>
-                  <div class="fb-row total">
-                    <span>Payable Fee</span>
-                    <strong id="internshipFinalFee">&#8377;7,500</strong>
+
+                  <div class="form-error hidden" id="regError" role="alert">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                    <span id="regErrorText">Please check your details and try again.</span>
                   </div>
-                </div>
+                </form>
               </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="regFullName">Full Name *</label>
-                  <input type="text" id="regFullName" required placeholder="e.g. Aarav Patil" autocomplete="name" />
-                  <span class="field-error" id="regFullNameError">Please enter your full name.</span>
-                </div>
-                <div class="form-group">
-                  <label for="regPhone">WhatsApp / Phone *</label>
-                  <input type="tel" id="regPhone" required placeholder="+91 98765 43210" autocomplete="tel" />
-                  <span class="field-error" id="regPhoneError">Please enter a valid 10-digit phone number.</span>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="regEmail">Email Address *</label>
-                  <input type="email" id="regEmail" required placeholder="aarav@example.com" autocomplete="email" />
-                  <span class="field-error" id="regEmailError">Please enter a valid email address.</span>
-                </div>
-                <div class="form-group">
-                  <label for="regCity">Location</label>
-                  <input type="text" id="regCity" value="Remote Location" placeholder="Remote Location" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="regCollege">College / University / Company *</label>
-                  <input type="text" id="regCollege" required placeholder="e.g. XYZ College of Engineering" />
-                  <span class="field-error" id="regCollegeError">Please enter your college or organization.</span>
-                </div>
-                <div class="form-group">
-                  <label for="regQualification">Degree &amp; Current Status *</label>
-                  <select id="regQualification" required>
-                    <option value="">Select qualification...</option>
-                    <option value="Engineering (B.E / B.Tech)">Engineering (B.E / B.Tech)</option>
-                    <option value="BCA">BCA</option>
-                    <option value="MCA">MCA</option>
-                    <option value="B.Sc / M.Sc (CS / IT)">B.Sc / M.Sc (CS / IT)</option>
-                    <option value="Graduate / Job Seeker">Graduate / Job Seeker</option>
-                    <option value="Working Professional">Working Professional</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  <span class="field-error" id="regQualificationError">Please select your qualification.</span>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="regNotes">Additional Notes / Group Details (Optional)</label>
-                <textarea id="regNotes" rows="3"
-                  placeholder="Share your current year, group count (if group enrollment), or questions..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block" id="regSubmitBtn">
-                <span>Complete Registration</span>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-              </button>
-
-              <div class="form-feedback hidden" id="regFeedback" role="status" aria-live="polite">
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-                <div id="regFeedbackText">Registration submitted successfully.</div>
-              </div>
-
-              <div class="form-error hidden" id="regError" role="alert">
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
-                <span id="regErrorText">Please check your details and try again.</span>
-              </div>
-            </form>
+            </div>
           </div>
         </div>
       </div>
@@ -565,6 +606,28 @@
       </div>
     </div>
   </footer>
+
+  <!-- Registration Popup Modal -->
+  <div class="register-modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle"
+    aria-hidden="true">
+    <div class="register-modal-backdrop" id="registerModalBackdrop"></div>
+    <div class="register-modal-dialog">
+      <div class="register-modal-header">
+        <div>
+          <span class="register-modal-kicker">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+            <span>Instant Online Enrollment</span>
+          </span>
+          <h2 id="registerModalTitle">Program Registration</h2>
+          <p class="register-modal-sub" id="registerModalSub">Complete your details below to receive an instant registration ID.</p>
+        </div>
+        <button type="button" class="register-modal-close" id="registerModalCloseBtn" aria-label="Close registration popup">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="register-modal-body" id="registerModalBody"></div>
+    </div>
+  </div>
 
   <script src="/script.js"></script>
 </body>
