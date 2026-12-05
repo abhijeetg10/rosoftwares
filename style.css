@@ -1204,6 +1204,16 @@ textarea:focus {
   gap: var(--s3);
 }
 
+.program-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.program-card-actions .btn-primary {
+  flex: 1 1 200px;
+}
+
 .program-header {
   display: flex;
   align-items: center;
