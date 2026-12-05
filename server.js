@@ -25,15 +25,22 @@ const PUBLIC_FILES = new Set([
   'index.html',
   'programs.html',
   'admin.html',
-  'style.css',
-  'script.js',
-  'admin.js',
-  'ROLogo.jpeg',
-  'hero-studio.jpg',
-  'REHAN PROFILE.jpg'
+  'assets/css/style.css',
+  'assets/js/script.js',
+  'assets/js/admin.js',
+  'assets/images/ROLogo.jpeg',
+  'assets/images/hero-studio.jpg'
 ]);
 
-const PUBLIC_DIRS = ['projects/', 'Team/'];
+const LEGACY_ALIASES = new Map([
+  ['style.css', 'assets/css/style.css'],
+  ['script.js', 'assets/js/script.js'],
+  ['admin.js', 'assets/js/admin.js'],
+  ['ROLogo.jpeg', 'assets/images/ROLogo.jpeg'],
+  ['hero-studio.jpg', 'assets/images/hero-studio.jpg']
+]);
+
+const PUBLIC_DIRS = ['assets/images/projects/'];
 
 function resolveStaticPath(relPath) {
   const candidates = [
@@ -54,7 +61,9 @@ function serveStaticFile(res, urlPath) {
   if (relPath === '') relPath = 'index.html';
   if (relPath === 'programs') relPath = 'programs.html';
   if (relPath === 'admin') relPath = 'admin.html';
-  if (relPath === 'favicon.ico') relPath = 'ROLogo.jpeg';
+  if (relPath === 'favicon.ico') relPath = 'assets/images/ROLogo.jpeg';
+  if (LEGACY_ALIASES.has(relPath)) relPath = LEGACY_ALIASES.get(relPath);
+  if (relPath.startsWith('projects/')) relPath = `assets/images/${relPath}`;
 
   const isAllowedFile = PUBLIC_FILES.has(relPath);
   const isAllowedDir = PUBLIC_DIRS.some((dir) => relPath.startsWith(dir));

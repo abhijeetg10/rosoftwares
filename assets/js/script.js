@@ -231,8 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const registerModalCloseBtn = document.getElementById('registerModalCloseBtn');
   const registerModalTitle = document.getElementById('registerModalTitle');
   const registerModalSub = document.getElementById('registerModalSub');
-  const regInlineMount = document.getElementById('regInlineMount');
-  const regFormCard = document.getElementById('regFormCard');
   let lastRegTriggerEl = null;
 
   function syncGenaiFee() {
@@ -286,18 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     syncProgramFields();
 
-    if (!registerModal || !registerModalBody || !regFormCard) {
-      const registerSection = document.getElementById('register');
-      if (registerSection) {
-        registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      return;
-    }
+    if (!registerModal || !registerModalBody) return;
 
     lastRegTriggerEl = triggerEl || document.activeElement;
-    if (!registerModalBody.contains(regFormCard)) {
-      registerModalBody.appendChild(regFormCard);
-    }
     registerModalBody.scrollTop = 0;
     registerModal.classList.add('active');
     registerModal.setAttribute('aria-hidden', 'false');
@@ -317,9 +306,6 @@ document.addEventListener('DOMContentLoaded', () => {
     registerModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
 
-    if (regInlineMount && regFormCard && !regInlineMount.contains(regFormCard)) {
-      regInlineMount.appendChild(regFormCard);
-    }
     if (lastRegTriggerEl && typeof lastRegTriggerEl.focus === 'function') {
       lastRegTriggerEl.focus();
     }
@@ -337,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
     radio.addEventListener('change', syncProgramFields);
   });
 
-  // Preselect program from URL query (?program=internship-java-fullstack) if provided
+  // Preselect program from URL query (?program=internship-java-fullstack) & open popup on #register
   const urlParams = new URLSearchParams(window.location.search);
   const queryProgram = urlParams.get('program');
   if (queryProgram) {
@@ -345,6 +331,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (matchingRadio) matchingRadio.checked = true;
   }
   syncProgramFields();
+  if (window.location.hash === '#register' && registerModal) {
+    openRegisterModal(queryProgram || 'genai-2027');
+  }
 
   selectProgramBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {

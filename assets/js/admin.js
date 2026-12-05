@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('ro_theme', isDark ? 'dark' : 'light'); } catch {}
     if (themeToggleBtn) {
       themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       themeToggleBtn.innerHTML = isDark ? sunSvg : moonSvg;
     }
   }
@@ -78,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentRegistrations = [];
   let currentInquiries = [];
   let activeRegistration = null;
+  let lastModalTrigger = null;
 
   function formatDate(isoStr) {
     if (!isoStr) return '—';
@@ -417,6 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openRegistrationModal(reg) {
+    lastModalTrigger = document.activeElement;
     activeRegistration = reg;
     modalRegCode.textContent = reg.reg_code;
     modalApplicantName.textContent = reg.full_name;
@@ -450,12 +453,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     regDetailModal.classList.remove('hidden');
     regDetailModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (modalCloseBtn) modalCloseBtn.focus();
   }
 
   function closeRegistrationModal() {
     activeRegistration = null;
     regDetailModal.classList.add('hidden');
     regDetailModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+      lastModalTrigger.focus();
+    }
   }
 
   async function handleDeleteRegistration(reg) {
