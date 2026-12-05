@@ -40,9 +40,9 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#work" class="nav-item">Work</a>
-        <a href="#services" class="nav-item">Services</a>
         <a href="/programs" class="nav-item">Programs</a>
+        <a href="#services" class="nav-item">Services</a>
+        <a href="#work" class="nav-item">Work</a>
         <a href="#process" class="nav-item">Process</a>
         <a href="#contact" class="btn btn-primary nav-drawer-cta">Start a Project</a>
       </nav>
@@ -89,14 +89,14 @@
             </p>
 
             <div class="hero-cta-group">
-              <a href="#contact" class="btn btn-primary">
-                <span>Start a Project</span>
+              <a href="/programs#register" class="btn btn-primary">
+                <span>Register for Programs</span>
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
               </a>
-              <a href="#work" class="btn btn-secondary">See Our Work</a>
+              <a href="#contact" class="btn btn-secondary">Start a Project</a>
             </div>
           </div>
 
@@ -144,179 +144,125 @@
       </div>
     </section>
 
-    <!-- 3. FEATURED PROJECTS -->
-    <section class="section" id="work">
+    <!-- 3. TRAINING & INTERNSHIP PROGRAM CARDS (Top Placement) -->
+    <section class="section" id="programs-overview" aria-label="Training programs">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Selected Work</span>
-          <h2 class="section-title">Software tested in live operations</h2>
-          <p class="section-lead">Real platforms built for large student competitions, fitness clubs, and growing teams.</p>
+          <span class="eyebrow">Training &amp; Internships</span>
+          <h2 class="section-title">GenAI 2027 &amp; 6-Month Industrial Internship</h2>
+          <p class="section-lead">Join our live online GenAI crash course or our remote Java Full Stack internship mentored by Rehan Chougale &amp; Team.</p>
         </div>
 
-        <div class="case-stack">
-
-          <!-- Case Study 1: Team Tameer -->
-          <article class="card case-study reveal">
-            <div>
-              <div class="case-meta">
-                <span class="case-tag">Live Event Platform</span>
-                <span class="case-client">Client: Team Tameer</span>
-              </div>
-              <h3 class="case-title">Team Tameer — State-Level Digital Quiz &amp; Live Stage Arena</h3>
-
-              <div class="case-facts">
-                <div class="case-fact">
-                  <span class="case-fact-label">Problem</span>
-                  <p>Running a statewide school quiz across 34 schools needed simultaneous online testing and instant
-                    on-stage scoring without delays.</p>
-                </div>
-                <div class="case-fact">
-                  <span class="case-fact-label">What We Built</span>
-                  <p>A real-time exam portal with tab-switch anti-cheat, a live stage buzzer console, and a projector
-                    tournament bracket.</p>
-                </div>
-                <div class="case-fact">
-                  <span class="case-fact-label">Result</span>
-                  <p>10,000+ students handled simultaneously across preliminary rounds and grand finals with zero
-                    downtime.</p>
-                </div>
-              </div>
-
-              <div class="tech-list">
-                <span>Node.js</span>
-                <span>WebSockets</span>
-                <span>Redis</span>
-                <span>Anti-Cheat Guard</span>
-                <span>On-Site Support</span>
-              </div>
+        <div class="programs-grid">
+          <article class="card program-card program-card-compact reveal">
+            <div class="program-header">
+              <span class="program-label">Crash Course &bull; Level 1</span>
+              <span class="program-status" data-start-date="2026-12-15" data-date-label="Starts 15 Dec 2026">
+                Starts 15 Dec 2026
+              </span>
             </div>
 
-            <div class="gallery-box project-screens-wrapper">
-              <button type="button" class="gallery-stage screen-display" aria-label="Open full Team Tameer screenshot">
-                <img src="/projects/tameer1.png" alt="Team Tameer Grand Stage Arena" class="gallery-main-img active-preview-img"
-                  loading="lazy" width="540" height="290" />
-                <span class="gallery-zoom-chip">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                    <polyline points="15 3 21 3 21 9" />
-                    <polyline points="9 21 3 21 3 15" />
-                    <line x1="21" y1="3" x2="14" y2="10" />
-                    <line x1="3" y1="21" x2="10" y2="14" />
-                  </svg>
-                  <span>Expand</span>
+            <h3 class="program-title">GENAI 2027 — Generative AI Crash Course</h3>
+            <p class="program-summary">
+              10 days live online: AI fundamentals, prompt engineering, LLMs, AI websites, and a real-world project.
+            </p>
+
+            <div class="spec-grid">
+              <div class="spec-box">
+                <span class="spec-key">Start Date</span>
+                <span class="spec-val" data-start-date="2026-12-15" data-date-label="15 December 2026">
+                  15 December 2026
                 </span>
-              </button>
-              <div class="gallery-tabs" role="tablist" aria-label="Team Tameer screenshots">
-                <button type="button" class="thumb-tab active" data-src="/projects/tameer1.png"
-                  data-caption="Team Tameer — State Championship Grand Stage Arena">
-                  <img src="/projects/tameer1.png" alt="" class="thumb-mini" loading="lazy" />
-                  <span>Grand Arena</span>
-                </button>
-                <button type="button" class="thumb-tab" data-src="/projects/tameer2.png"
-                  data-caption="Team Tameer — Live Buzzer Round & Question Controller">
-                  <img src="/projects/tameer2.png" alt="" class="thumb-mini" loading="lazy" />
-                  <span>Buzzer Round</span>
-                </button>
-                <button type="button" class="thumb-tab" data-src="/projects/tameer3.png"
-                  data-caption="Team Tameer — Tournament Progression Tree (34 Schools)">
-                  <img src="/projects/tameer3.png" alt="" class="thumb-mini" loading="lazy" />
-                  <span>Tournament Tree</span>
-                </button>
               </div>
+              <div class="spec-box">
+                <span class="spec-key">Duration</span>
+                <span class="spec-val">10 Days (16 Hours)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-key">Location</span>
+                <span class="spec-val">Remote Location (Online)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-key">Eligibility</span>
+                <span class="spec-val">Engineering, BCA, MCA</span>
+              </div>
+            </div>
+
+            <div class="fee-row">
+              <div>
+                <span class="fee-col-label">Individual Fee</span>
+                <strong class="fee-col-price">&#8377;999</strong>
+              </div>
+              <div>
+                <span class="fee-col-label">Group of 10+ Students</span>
+                <strong class="fee-col-price accent">&#8377;799 <small>/ student</small></strong>
+              </div>
+            </div>
+
+            <div class="program-card-actions">
+              <a href="/programs?program=genai-2027#register" class="btn btn-primary btn-sm">
+                <span>Register for GenAI 2027</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="/programs" class="btn btn-secondary btn-sm">Syllabus &amp; Details</a>
             </div>
           </article>
 
-          <!-- Case Study 2: RV Fitness -->
-          <article class="card case-study reveal">
-            <div>
-              <div class="case-meta">
-                <span class="case-tag">Fitness SaaS &amp; Web</span>
-                <span class="case-client">Client: RV Fitness</span>
-              </div>
-              <h3 class="case-title">RV Fitness — Web Platform &amp; Membership System</h3>
+          <article class="card program-card program-card-compact reveal">
+            <div class="program-header">
+              <span class="program-label">Industrial Internship &bull; Certified</span>
+              <span class="program-status">Mentored by Rehan Chougale &amp; Team</span>
+            </div>
 
-              <div class="case-facts">
-                <div class="case-fact">
-                  <span class="case-fact-label">Problem</span>
-                  <p>Paper member registers made tracking monthly, half-yearly, and yearly renewals slow and error-prone.</p>
-                </div>
-                <div class="case-fact">
-                  <span class="case-fact-label">What We Built</span>
-                  <p>A responsive website and member dashboard with tiered pricing (&#8377;1,500/mo, &#8377;7,500/6-mo,
-                    &#8377;12,000/yr), QR passes, and WhatsApp alerts.</p>
-                </div>
-                <div class="case-fact">
-                  <span class="case-fact-label">Result</span>
-                  <p>Replaced physical registries with automated renewal reminders and faster front-desk check-ins.</p>
-                </div>
-              </div>
+            <h3 class="program-title">6-Month Certified Industrial Internship – RecPro Java Full Stack</h3>
+            <p class="program-summary">
+              Hands-on Java, Spring Boot, React/Angular, .NET, REST APIs, Docker, Kubernetes, and GenAI web tools.
+            </p>
 
-              <div class="tech-list">
-                <span>Web Application</span>
-                <span>Pricing Engine</span>
-                <span>WhatsApp Alerts</span>
-                <span>PWA Mobile</span>
-                <span>Admin Suite</span>
+            <div class="spec-grid">
+              <div class="spec-box">
+                <span class="spec-key">Duration</span>
+                <span class="spec-val">6 Months</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-key">Location</span>
+                <span class="spec-val">Remote Location (Online)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-key">Focus</span>
+                <span class="spec-val">Project-Driven Learning</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-key">Certification</span>
+                <span class="spec-val">Certified Industrial Internship</span>
               </div>
             </div>
 
-            <div class="gallery-box project-screens-wrapper">
-              <button type="button" class="gallery-stage screen-display" aria-label="Open full RV Fitness screenshot">
-                <img src="/projects/Gym.png" alt="RV Fitness Landing and Pricing" class="gallery-main-img active-preview-img"
-                  loading="lazy" width="540" height="290" />
-                <span class="gallery-zoom-chip">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                    <polyline points="15 3 21 3 21 9" />
-                    <polyline points="9 21 3 21 3 15" />
-                    <line x1="21" y1="3" x2="14" y2="10" />
-                    <line x1="3" y1="21" x2="10" y2="14" />
-                  </svg>
-                  <span>Expand</span>
-                </span>
-              </button>
-              <div class="gallery-tabs" role="tablist" aria-label="RV Fitness screenshots">
-                <button type="button" class="thumb-tab active" data-src="/projects/Gym.png"
-                  data-caption="RV Fitness — Landing & Membership Pricing">
-                  <img src="/projects/Gym.png" alt="" class="thumb-mini" loading="lazy" />
-                  <span>Landing &amp; Pricing</span>
-                </button>
-                <button type="button" class="thumb-tab" data-src="/projects/Gym1.png"
-                  data-caption="RV Fitness — Core Principles & Training Studio">
-                  <img src="/projects/Gym1.png" alt="" class="thumb-mini" loading="lazy" />
-                  <span>Principles &amp; Studio</span>
-                </button>
+            <div class="fee-row">
+              <div>
+                <span class="fee-col-label">Overall Fee</span>
+                <strong class="fee-col-price">&#8377;7,500</strong>
               </div>
+              <div>
+                <span class="fee-col-label">JDBC Batch (15% Off)</span>
+                <strong class="fee-col-price accent">&#8377;6,375 <small>(Save &#8377;1,125)</small></strong>
+              </div>
+            </div>
+
+            <div class="program-card-actions">
+              <a href="/programs?program=internship-java-fullstack#register" class="btn btn-primary btn-sm">
+                <span>Register for Internship</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="/programs" class="btn btn-secondary btn-sm">Syllabus &amp; Details</a>
             </div>
           </article>
-
-          <!-- Custom Portals Card -->
-          <article class="card portal-card reveal">
-            <div>
-              <div class="case-meta">
-                <span class="case-tag">Custom Software</span>
-                <span class="case-client">Startups &amp; Businesses</span>
-              </div>
-              <h3 class="case-title">Tailored Business Portals &amp; Workflow Systems</h3>
-              <p class="section-lead">
-                Need an internal portal, inventory tracker, or booking system? We turn paper notes and spreadsheets into
-                clean web software built around your exact rules.
-              </p>
-            </div>
-            <ul class="portal-points">
-              <li>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Built to your exact business logic</span>
-              </li>
-              <li>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Role-based access control (RBAC)</span>
-              </li>
-              <li>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Automated PDF reports &amp; cloud backups</span>
-              </li>
-            </ul>
-          </article>
-
         </div>
       </div>
     </section>
@@ -423,8 +369,178 @@
       </div>
     </section>
 
-    <!-- 5. PROCESS (4 Steps from Paper to Launch) -->
-    <section class="section paper-grid" id="process">
+    <!-- 5. FEATURED PROJECTS (Compact Cards) -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Software tested in live operations</h2>
+          <p class="section-lead">Real platforms built for large student competitions, fitness clubs, and growing teams.</p>
+        </div>
+
+        <div class="case-grid">
+
+          <!-- Case Study 1: Team Tameer -->
+          <article class="card case-study case-study-compact reveal">
+            <div class="gallery-box project-screens-wrapper">
+              <button type="button" class="gallery-stage screen-display" aria-label="Open full Team Tameer screenshot">
+                <img src="/projects/tameer1.png" alt="Team Tameer Grand Stage Arena" class="gallery-main-img active-preview-img"
+                  loading="lazy" width="540" height="210" />
+                <span class="gallery-zoom-chip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="gallery-tabs" role="tablist" aria-label="Team Tameer screenshots">
+                <button type="button" class="thumb-tab active" data-src="/projects/tameer1.png"
+                  data-caption="Team Tameer — State Championship Grand Stage Arena">
+                  <img src="/projects/tameer1.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Grand Arena</span>
+                </button>
+                <button type="button" class="thumb-tab" data-src="/projects/tameer2.png"
+                  data-caption="Team Tameer — Live Buzzer Round & Question Controller">
+                  <img src="/projects/tameer2.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Buzzer Round</span>
+                </button>
+                <button type="button" class="thumb-tab" data-src="/projects/tameer3.png"
+                  data-caption="Team Tameer — Tournament Progression Tree (34 Schools)">
+                  <img src="/projects/tameer3.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Tournament Tree</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="case-body-compact">
+              <div class="case-meta">
+                <span class="case-tag">Live Event Platform</span>
+                <span class="case-client">Client: Team Tameer</span>
+              </div>
+              <h3 class="case-title">Team Tameer — State-Level Digital Quiz &amp; Live Stage Arena</h3>
+
+              <div class="case-facts">
+                <div class="case-fact">
+                  <span class="case-fact-label">Problem</span>
+                  <p>34 schools needed simultaneous online testing and instant on-stage scoring.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label">Built</span>
+                  <p>Real-time exam portal with anti-cheat, buzzer console, and projector bracket.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label">Result</span>
+                  <p>10,000+ students handled simultaneously with zero downtime.</p>
+                </div>
+              </div>
+
+              <div class="tech-list">
+                <span>Node.js</span>
+                <span>WebSockets</span>
+                <span>Redis</span>
+                <span>Anti-Cheat Guard</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 2: RV Fitness -->
+          <article class="card case-study case-study-compact reveal">
+            <div class="gallery-box project-screens-wrapper">
+              <button type="button" class="gallery-stage screen-display" aria-label="Open full RV Fitness screenshot">
+                <img src="/projects/Gym.png" alt="RV Fitness Landing and Pricing" class="gallery-main-img active-preview-img"
+                  loading="lazy" width="540" height="210" />
+                <span class="gallery-zoom-chip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="gallery-tabs" role="tablist" aria-label="RV Fitness screenshots">
+                <button type="button" class="thumb-tab active" data-src="/projects/Gym.png"
+                  data-caption="RV Fitness — Landing & Membership Pricing">
+                  <img src="/projects/Gym.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Landing &amp; Pricing</span>
+                </button>
+                <button type="button" class="thumb-tab" data-src="/projects/Gym1.png"
+                  data-caption="RV Fitness — Core Principles & Training Studio">
+                  <img src="/projects/Gym1.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Principles &amp; Studio</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="case-body-compact">
+              <div class="case-meta">
+                <span class="case-tag">Fitness SaaS &amp; Web</span>
+                <span class="case-client">Client: RV Fitness</span>
+              </div>
+              <h3 class="case-title">RV Fitness — Web Platform &amp; Membership System</h3>
+
+              <div class="case-facts">
+                <div class="case-fact">
+                  <span class="case-fact-label">Problem</span>
+                  <p>Paper member registers made tracking monthly and yearly renewals slow.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label">Built</span>
+                  <p>Website and dashboard with tiered plans (&#8377;1,500/mo, &#8377;7,500/6-mo, &#8377;12,000/yr), QR passes, and WhatsApp alerts.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label">Result</span>
+                  <p>Automated renewal reminders and faster front-desk check-ins.</p>
+                </div>
+              </div>
+
+              <div class="tech-list">
+                <span>Web App</span>
+                <span>Pricing Engine</span>
+                <span>WhatsApp Alerts</span>
+                <span>Admin Suite</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Custom Portals Card -->
+          <article class="card portal-card portal-card-span reveal">
+            <div>
+              <div class="case-meta">
+                <span class="case-tag">Custom Software</span>
+                <span class="case-client">Startups &amp; Businesses</span>
+              </div>
+              <h3 class="case-title">Tailored Business Portals &amp; Workflow Systems</h3>
+              <p class="section-lead">
+                Turn paper notes and spreadsheets into clean internal portals, inventory trackers, or booking systems.
+              </p>
+            </div>
+            <ul class="portal-points">
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Built to your exact business logic</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Role-based access control (RBAC)</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Automated PDF reports &amp; cloud backups</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROCESS (4 Steps from Paper to Launch) -->
+    <section class="section section-subtle paper-grid" id="process">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">How We Work</span>
@@ -472,8 +588,8 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT FORM -->
-    <section class="section section-subtle" id="contact">
+    <!-- 7. CONTACT FORM -->
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-grid">
           <div>
@@ -582,131 +698,6 @@
               </div>
             </form>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. TRAINING & INTERNSHIP PROGRAM CARDS -->
-    <section class="section" id="programs-overview" aria-label="Training programs">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Training &amp; Internships</span>
-          <h2 class="section-title">GenAI 2027 &amp; 6-Month Industrial Internship</h2>
-          <p class="section-lead">Join our live online GenAI crash course or our remote Java Full Stack internship mentored by Rehan Chougale &amp; Team.</p>
-        </div>
-
-        <div class="programs-grid">
-          <article class="card program-card reveal">
-            <div class="program-header">
-              <span class="program-label">Crash Course &bull; Level 1</span>
-              <span class="program-status" data-start-date="2026-12-15" data-date-label="Starts 15 Dec 2026">
-                Starts 15 Dec 2026
-              </span>
-            </div>
-
-            <h3 class="program-title">GENAI 2027 — Generative AI Crash Course</h3>
-            <p class="program-summary">
-              10 days of live online training covering AI fundamentals, prompt engineering, LLMs, AI-powered websites,
-              and a real-world project.
-            </p>
-
-            <div class="spec-grid">
-              <div class="spec-box">
-                <span class="spec-key">Start Date</span>
-                <span class="spec-val" data-start-date="2026-12-15" data-date-label="15 December 2026">
-                  15 December 2026
-                </span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-key">Duration</span>
-                <span class="spec-val">10 Days (16 Hours)</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-key">Location</span>
-                <span class="spec-val">Remote Location (Online)</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-key">Eligibility</span>
-                <span class="spec-val">Engineering, BCA, MCA</span>
-              </div>
-            </div>
-
-            <div class="fee-row">
-              <div>
-                <span class="fee-col-label">Individual Fee</span>
-                <strong class="fee-col-price">&#8377;999</strong>
-              </div>
-              <div>
-                <span class="fee-col-label">Group of 10+ Students</span>
-                <strong class="fee-col-price accent">&#8377;799 <small>/ student</small></strong>
-              </div>
-            </div>
-
-            <div class="program-card-actions">
-              <a href="/programs?program=genai-2027#register" class="btn btn-primary">
-                <span>Register for GenAI 2027</span>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a href="/programs" class="btn btn-secondary">Syllabus &amp; Details</a>
-            </div>
-          </article>
-
-          <article class="card program-card reveal">
-            <div class="program-header">
-              <span class="program-label">Industrial Internship &bull; Certified</span>
-              <span class="program-status">Mentored by Rehan Chougale &amp; Team</span>
-            </div>
-
-            <h3 class="program-title">6-Month Certified Industrial Internship – RecPro Java Full Stack</h3>
-            <p class="program-summary">
-              Hands-on project-driven internship covering Java, Spring Boot, React/Angular, .NET, REST APIs, Docker,
-              Kubernetes, and GenAI web tools.
-            </p>
-
-            <div class="spec-grid">
-              <div class="spec-box">
-                <span class="spec-key">Duration</span>
-                <span class="spec-val">6 Months</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-key">Location</span>
-                <span class="spec-val">Remote Location (Online)</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-key">Focus</span>
-                <span class="spec-val">Project-Driven Learning</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-key">Certification</span>
-                <span class="spec-val">Certified Industrial Internship</span>
-              </div>
-            </div>
-
-            <div class="fee-row">
-              <div>
-                <span class="fee-col-label">Overall Fee</span>
-                <strong class="fee-col-price">&#8377;7,500</strong>
-              </div>
-              <div>
-                <span class="fee-col-label">JDBC Batch (15% Off)</span>
-                <strong class="fee-col-price accent">&#8377;6,375 <small>(Save &#8377;1,125)</small></strong>
-              </div>
-            </div>
-
-            <div class="program-card-actions">
-              <a href="/programs?program=internship-java-fullstack#register" class="btn btn-primary">
-                <span>Register for Internship</span>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a href="/programs" class="btn btn-secondary">Syllabus &amp; Details</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>

@@ -264,6 +264,7 @@ h1, h2, h3, h4, h5 {
 
 /* One Unified Card System */
 .card {
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -580,18 +581,68 @@ h1, h2, h3, h4, h5 {
 /* ==========================================================================
    HOME 3. FEATURED PROJECTS (Large Case Studies + Custom Portals)
    ========================================================================== */
-.case-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s4);
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s3);
 }
 
-.case-study {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: var(--s5);
-  padding: var(--s4);
-  align-items: start;
+.case-study-compact {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s3);
+  gap: var(--s2);
+}
+
+.case-body-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.case-study-compact .case-meta {
+  margin-bottom: 2px;
+}
+
+.case-study-compact .case-title {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.case-study-compact .case-facts {
+  gap: 8px;
+  margin-bottom: var(--s1);
+  flex: 1;
+}
+
+.case-study-compact .case-fact p {
+  font-size: 0.875rem;
+}
+
+.case-study-compact .gallery-main-img {
+  height: 200px;
+}
+
+.portal-card-span {
+  grid-column: 1 / -1;
+}
+
+.program-card-compact {
+  padding: var(--s3);
+  gap: var(--s2);
+}
+
+.program-card-compact .program-title {
+  font-size: 1.25rem;
+}
+
+.program-card-compact .spec-box {
+  padding: 10px 12px;
+}
+
+.program-card-compact .fee-row {
+  padding: 12px 14px;
 }
 
 .case-meta {
@@ -668,6 +719,8 @@ h1, h2, h3, h4, h5 {
 
 /* Gallery inside Case Study */
 .gallery-box {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -2215,6 +2268,7 @@ textarea:focus {
    ========================================================================== */
 @media (max-width: 1024px) {
   .hero-grid,
+  .case-grid,
   .case-study,
   .portal-card,
   .contact-grid,
