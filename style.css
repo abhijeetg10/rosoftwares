@@ -57,6 +57,40 @@
   --dur: 180ms;
 }
 
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-page: #0E1117;
+  --bg-surface: #161B24;
+  --bg-subtle: #12161F;
+
+  --text-primary: #F3F4F6;
+  --text-muted: #A1A8B8;
+
+  --border: #262D3B;
+  --border-strong: #374151;
+
+  --accent: #4F6BFF;
+  --accent-hover: #3B57EB;
+  --accent-soft: rgba(79, 107, 255, 0.16);
+  --accent-border: rgba(79, 107, 255, 0.38);
+
+  --success: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.35);
+
+  --warning: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.35);
+
+  --danger: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.35);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+
 /* Reset & Base */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -200,6 +234,12 @@ h1, h2, h3, h4, h5 {
   background-size: 32px 32px;
 }
 
+[data-theme="dark"] .paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 244, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 244, 246, 0.045) 1px, transparent 1px);
+}
+
 /* One Unified Button System */
 .btn {
   display: inline-flex;
@@ -270,12 +310,24 @@ h1, h2, h3, h4, h5 {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xs);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 .card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
+}
+
+.program-card:hover,
+.process-card:hover,
+.case-study-compact:hover,
+.channel-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.program-card {
+  border-top: 3px solid var(--accent);
 }
 
 .hidden {
@@ -293,6 +345,15 @@ h1, h2, h3, h4, h5 {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(14, 17, 23, 0.92);
+}
+
+.navbar.scrolled {
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-inner {
@@ -318,6 +379,33 @@ h1, h2, h3, h4, h5 {
   object-fit: cover;
   mix-blend-mode: multiply;
   flex-shrink: 0;
+}
+
+[data-theme="dark"] .brand-logo {
+  mix-blend-mode: normal;
+  background: #FFFFFF;
+  padding: 2px;
+  border: 1px solid var(--border);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-subtle);
 }
 
 .brand-wordmark {
