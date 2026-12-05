@@ -93,9 +93,10 @@ document.addEventListener('DOMContentLoaded', () => {
       loginSection.classList.add('hidden');
       dashboardSection.classList.remove('hidden');
       logoutBtn.classList.remove('hidden');
-      if (adminUserLabel && user?.username) {
+      const displayUser = user?.email || user?.username;
+      if (adminUserLabel && displayUser) {
         const span = adminUserLabel.querySelector('span');
-        if (span) span.textContent = `Signed in as ${user.username}`;
+        if (span) span.textContent = `Signed in as ${displayUser}`;
       }
       loadAllDashboardData();
     } else {
@@ -482,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            username: document.getElementById('loginUsername').value.trim(),
+            email: document.getElementById('loginEmail').value.trim(),
             password: document.getElementById('loginPassword').value
           })
         });
