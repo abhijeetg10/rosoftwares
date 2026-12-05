@@ -159,6 +159,7 @@ h1, h2, h3, h4, h5 {
 .section {
   padding: var(--s10) 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 72px;
 }
 
 .section-subtle {

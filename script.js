@@ -1,14 +1,14 @@
 // RO SOFTWARES — Client Interactions, Forms & Accessible UI
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Preserve old Home anchor links (#programs, #register) -> /programs
+  // 0. Preserve old Home anchor links (#programs, #register) -> /programs.html
   if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
     if (window.location.hash === '#programs') {
-      window.location.replace('/programs');
+      window.location.replace('/programs.html');
       return;
     }
     if (window.location.hash === '#register') {
-      window.location.replace('/programs#register');
+      window.location.replace('/programs.html#register');
       return;
     }
   }
