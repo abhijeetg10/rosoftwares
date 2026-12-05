@@ -1,794 +1,425 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RO Softwares — Web Development, Event Platforms & Automation</title>
+  <title>RO Softwares — Paper to Product Software Studio</title>
   <meta name="description"
-    content="RO Softwares is a dedicated software development team. You think it on paper, we build it with technology." />
+    content="You think it on paper. We build it with technology. RO Softwares builds fast web apps, event quiz platforms, and business portals." />
 
-  <!-- Clean Modern Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RO Softwares — You think it on paper. We build it with technology." />
+  <meta property="og:description"
+    content="Web applications, live quiz & event platforms, and automated business portals engineered from concept to launch." />
+  <meta property="og:image" content="/ROLogo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Clean Design Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Clean, Sleek Navbar -->
+  <!-- Sticky Single-Row Navbar -->
   <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="brand">
-        <img src="ROLogo.jpeg" alt="RO Softwares" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">RO SOFTWARES</span>
-          <span class="brand-motto">BUILD • AUTOMATE • GROW</span>
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="RO Softwares Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#14171F" />
+          <path d="M16 44V20H27C31.4 20 34.5 22.8 34.5 27C34.5 30.2 32.6 32.6 29.6 33.5L35 44H29.4L24.6 34.2H21V44H16ZM21 29.8H26.4C28.4 29.8 29.6 28.7 29.6 27C29.6 25.3 28.4 24.2 26.4 24.2H21V29.8Z" fill="#FAFAF7" />
+          <circle cx="43.5" cy="32" r="8.5" stroke="#2447F5" stroke-width="5" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-name">RO Softwares</span>
+          <span class="brand-sub">BUILD &bull; AUTOMATE &bull; GROW</span>
         </div>
       </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#about" class="nav-item">About</a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#work" class="nav-item">Work</a>
         <a href="#services" class="nav-item">Services</a>
-        <a href="#programs" class="nav-item">Programs</a>
-        <a href="#projects" class="nav-item">Projects</a>
-        <a href="#team" class="nav-item">Our Team</a>
-        <a href="#process" class="nav-item">Process</a>
-        <a href="#contact" class="btn btn-primary nav-drawer-cta">
-          <span>Start a Project</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <a href="/programs" class="nav-item">Programs</a>
+        <a href="#team" class="nav-item">Team</a>
+        <a href="#contact" class="btn btn-primary nav-drawer-cta">Start a Project</a>
       </nav>
 
       <div class="nav-actions">
-        <!-- Minimal Theme Switcher (Dark & Light) -->
-        <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light / Dark mode">
-          <i class="fa-solid fa-moon" id="themeIcon"></i>
-        </button>
-
-        <a href="#contact" class="btn btn-nav">Start a Project</a>
-
-        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
-          <i class="fa-solid fa-bars"></i>
+        <a href="#contact" class="btn btn-primary btn-sm">Start a Project</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false"
+          aria-controls="navLinks">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
         </button>
       </div>
     </div>
-    <!-- Mobile Nav Backdrop Overlay -->
     <div class="nav-backdrop" id="navBackdrop"></div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-container">
-        <div class="hero-grid">
+  <main id="main-content">
 
-          <div class="hero-text-col">
-            <div class="status-badge">
-              <span class="pulse-dot"></span>
-              <span>Open for new client projects & inquiries</span>
-            </div>
+    <!-- 1. HERO (Paper to Product) -->
+    <section class="hero paper-grid" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+              </svg>
+              <span>Software Engineering Studio &bull; Remote</span>
+            </p>
 
             <h1 class="hero-title">
-              You think it on paper.<br />
-              <span class="gradient-text">We build it with technology.</span>
+              You think it on paper.
+              <span class="hero-title-accent">We build it with technology.</span>
             </h1>
 
             <p class="hero-desc">
-              RO Softwares is an agile digital product engineering team. We build high-speed web applications,
-              mission-critical event platforms, and automated management systems that turn your ideas into market-ready
-              reality.
+              We design and ship fast web applications, live event platforms, and business portals that replace messy
+              manual work.
             </p>
 
             <div class="hero-cta-group">
               <a href="#contact" class="btn btn-primary">
-                <span>Discuss Your Project</span>
-                <i class="fa-solid fa-arrow-right"></i>
+                <span>Start a Project</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
               </a>
-              <a href="#programs" class="btn btn-secondary">
-                <span>Courses & Internships</span>
-              </a>
-              <a href="#projects" class="btn btn-secondary">
-                <span>Explore Past Work</span>
-              </a>
+              <a href="#work" class="btn btn-secondary">See Our Work</a>
             </div>
           </div>
 
-          <div class="hero-visual-col">
-            <div class="hero-image-card">
-              <div class="hero-card-header">
-                <div class="window-dots">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
+          <div class="hero-visual">
+            <div class="sketch-frame">
+              <div class="card studio-card">
+                <div class="studio-bar">
+                  <div class="studio-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span>paper-spec &rarr; production</span>
                 </div>
-                <span class="window-title">RO Softwares Engineering Lab</span>
-                <span class="live-pill"><i class="fa-solid fa-bolt"></i> Active Sprint</span>
-              </div>
-              <div class="hero-img-wrapper">
-                <img src="hero-studio.jpg" alt="RO Softwares Team Engineering Studio" class="hero-office-img" />
-                <div class="hero-floating-overlay">
-                  <i class="fa-solid fa-compass-drafting text-cyan"></i>
-                  <div class="hfo-text">
-                    <strong>Paper Concept to Scaled Production</strong>
-                    <span>6 Core Specialists • Zero Bureaucracy</span>
+                <div class="studio-photo-wrap">
+                  <img src="/hero-studio.jpg" alt="RO Softwares engineers turning paper sketches into web software"
+                    class="studio-photo" width="600" height="340" fetchpriority="high" />
+                  <div class="studio-caption">
+                    <strong>Concept to Launch</strong>
+                    <span>Direct engineering, zero middle layers</span>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-
-        </div>
-
-        <!-- Uniform 3-Column Metrics Row -->
-        <div class="metrics-row">
-          <div class="metric-card">
-            <span class="metric-num">10,000+</span>
-            <span class="metric-label">Live Event Users Handled</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-num">99.9%</span>
-            <span class="metric-label">Uptime & Reliability</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-num">6</span>
-            <span class="metric-label">Specialized Core Engineers</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- The 3 Pillars: BUILD • AUTOMATE • GROW -->
-    <section class="section" id="about">
+    <!-- 2. PROOF STRIP -->
+    <section class="section proof-section" aria-label="Key results">
       <div class="container">
-        <div class="section-header text-center">
-          <span class="tagline">OUR PHILOSOPHY</span>
-          <h2 class="section-title">The Three Pillars of RO Softwares</h2>
-          <p class="section-subtitle">A simple, focused framework designed to give your business reliable technology
-            that works.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="pillar-card">
-            <div class="pillar-icon cyan"><i class="fa-solid fa-laptop-code"></i></div>
-            <h3>1. BUILD</h3>
-            <p>Modern architectures, clean codebases, and intuitive responsive user interfaces built with performance
-              and long-term scalability in mind.</p>
-            <ul class="pillar-list">
-              <li><i class="fa-solid fa-check"></i> Custom Web Applications</li>
-              <li><i class="fa-solid fa-check"></i> Mobile-Friendly PWAs & Portals</li>
-              <li><i class="fa-solid fa-check"></i> Secure Cloud Deployments</li>
-            </ul>
+        <div class="proof-grid">
+          <div class="proof-item">
+            <span class="proof-num">10,000+</span>
+            <span class="proof-label">Live Event Users Handled</span>
           </div>
-
-          <div class="pillar-card featured">
-            <div class="card-badge">Core Speciality</div>
-            <div class="pillar-icon indigo"><i class="fa-solid fa-gears"></i></div>
-            <h3>2. AUTOMATE</h3>
-            <p>Eliminate manual operational headaches. We design automated workflows, payment reconciliation, QR
-              systems, and notification pipelines.</p>
-            <ul class="pillar-list">
-              <li><i class="fa-solid fa-check"></i> Automated Billing & WhatsApp Alerts</li>
-              <li><i class="fa-solid fa-check"></i> Real-Time Live Scoring Engines</li>
-              <li><i class="fa-solid fa-check"></i> Member Check-in & QR Passes</li>
-            </ul>
+          <div class="proof-item">
+            <span class="proof-num">99.9%</span>
+            <span class="proof-label">Uptime &amp; Reliability</span>
           </div>
-
-          <div class="pillar-card">
-            <div class="pillar-icon purple"><i class="fa-solid fa-chart-line"></i></div>
-            <h3>3. GROW</h3>
-            <p>Software that serves as an engine for your business growth with high uptime, SEO readiness, fast loading
-              speeds, and proactive maintenance.</p>
-            <ul class="pillar-list">
-              <li><i class="fa-solid fa-check"></i> Fast Core Web Vitals & SEO</li>
-              <li><i class="fa-solid fa-check"></i> 24/7 Monitoring & Technical Support</li>
-              <li><i class="fa-solid fa-check"></i> Scalable Infrastructure on Demand</li>
-            </ul>
+          <div class="proof-item">
+            <span class="proof-num">6</span>
+            <span class="proof-label">Specialized Core Engineers</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="section section-alt" id="services">
+    <!-- 3. FEATURED PROJECTS -->
+    <section class="section" id="work">
       <div class="container">
-        <div class="section-header text-center">
-          <span class="tagline">OUR CAPABILITIES</span>
-          <h2 class="section-title">What We Can Do For You</h2>
-          <p class="section-subtitle">Dedicated engineering solutions customized to your exact requirements.</p>
+        <div class="section-head">
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Software tested in live operations</h2>
+          <p class="section-lead">Real platforms built for large student competitions, fitness clubs, and growing teams.</p>
         </div>
 
-        <div class="grid-3">
-          <div class="service-card">
-            <div class="service-icon"><i class="fa-solid fa-code"></i></div>
-            <h4>Full-Stack Web Development</h4>
-            <p>Responsive, clean, modern websites and dashboards built with speed, accessibility, and high performance
-              from day one.</p>
-          </div>
+        <div class="case-stack">
 
-          <div class="service-card">
-            <div class="service-icon"><i class="fa-solid fa-bolt"></i></div>
-            <h4>Live Event & Quiz Engines</h4>
-            <p>Concurrency-optimized platforms for digital exams and live stage events with automated timers,
-              anti-cheat, and real-time leaderboards.</p>
-          </div>
+          <!-- Case Study 1: Team Tameer -->
+          <article class="card case-study reveal">
+            <div>
+              <div class="case-meta">
+                <span class="case-tag">Live Event Platform</span>
+                <span class="case-client">Client: Team Tameer</span>
+              </div>
+              <h3 class="case-title">Team Tameer — State-Level Digital Quiz &amp; Live Stage Arena</h3>
 
-          <div class="service-card">
-            <div class="service-icon"><i class="fa-solid fa-dumbbell"></i></div>
-            <h4>Gym & Club Management Systems</h4>
-            <p>Complete management software for fitness centers with digital memberships, attendance QR tracking, and
-              WhatsApp renewal notifications.</p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon"><i class="fa-solid fa-diagram-project"></i></div>
-            <h4>Bespoke Business Portals</h4>
-            <p>Replace paper sheets and spreadsheets with private web portals, role-based access, and exportable
-              financial reports.</p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
-            <h4>API & Payment Gateways</h4>
-            <p>Seamless integrations with Razorpay, Stripe, WhatsApp Cloud APIs, SMS notifications, and automated
-              billing workflows.</p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
-            <h4>On-Site & Cloud Tech Support</h4>
-            <p>Direct technical supervision during high-stakes launches and live competitions to ensure zero downtime.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Courses & Industrial Internships Section -->
-    <section class="section" id="programs">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="tagline">TRAINING & INDUSTRIAL INTERNSHIPS</span>
-          <h2 class="section-title">Courses & Certified Internship Programs</h2>
-          <p class="section-subtitle">Build industry-ready AI and full-stack engineering skills with live practical
-            training and real-world project development.</p>
-        </div>
-
-        <div class="programs-grid">
-
-          <!-- Program 1: GenAI 2027 Level 1 Crash Course -->
-          <article class="program-card genai-program-card">
-            <!-- Visual Card Cover -->
-            <div class="program-cover genai-cover">
-              <div class="program-cover-art genai-cover-art">
-                <div class="program-top">
-                  <span class="program-pill cyan"><i class="fa-solid fa-wand-magic-sparkles"></i> GenAI 2027 • Level 1</span>
-                  <span class="program-badge"><i class="fa-regular fa-calendar"></i> Starts 7 Dec 2026</span>
+              <div class="case-facts">
+                <div class="case-fact">
+                  <span class="case-fact-label">Problem</span>
+                  <p>Running a statewide school quiz across 34 schools needed simultaneous online testing and instant
+                    on-stage scoring without delays.</p>
                 </div>
-                <div class="cover-tech-orbit">
-                  <span><i class="fa-solid fa-brain"></i> Generative AI</span>
-                  <span><i class="fa-solid fa-terminal"></i> Prompt Engineering</span>
-                  <span><i class="fa-solid fa-microchip"></i> LLMs</span>
-                  <span><i class="fa-solid fa-globe"></i> AI Websites</span>
-                  <span><i class="fa-solid fa-robot"></i> Automation</span>
+                <div class="case-fact">
+                  <span class="case-fact-label">What We Built</span>
+                  <p>A real-time exam portal with tab-switch anti-cheat, a live stage buzzer console, and a projector
+                    tournament bracket.</p>
                 </div>
-                <div class="cover-brand-caption">10 Days Live Online • 16 Hours Training • Real-World Project</div>
+                <div class="case-fact">
+                  <span class="case-fact-label">Result</span>
+                  <p>10,000+ students handled simultaneously across preliminary rounds and grand finals with zero
+                    downtime.</p>
+                </div>
+              </div>
+
+              <div class="tech-list">
+                <span>Node.js</span>
+                <span>WebSockets</span>
+                <span>Redis</span>
+                <span>Anti-Cheat Guard</span>
+                <span>On-Site Support</span>
               </div>
             </div>
 
-            <div class="program-body">
-              <h3 class="program-title">GENAI 2027 — The Ultimate Generative AI Crash Course</h3>
-              <p class="program-lead">
-                Hands-on 10-day live online training covering AI fundamentals, prompt engineering, LLMs, AI-powered
-                website development, and a real-world project.
-              </p>
-
-              <!-- 4-Stat Quick Specs -->
-              <div class="program-meta-grid">
-                <div class="pm-item">
-                  <i class="fa-regular fa-calendar-check"></i>
-                  <div>
-                    <span class="pm-label">Starts From</span>
-                    <strong>7 December 2026</strong>
-                  </div>
-                </div>
-                <div class="pm-item">
-                  <i class="fa-regular fa-clock"></i>
-                  <div>
-                    <span class="pm-label">Duration</span>
-                    <strong>10 Days (1.5 Hrs/Day)</strong>
-                  </div>
-                </div>
-                <div class="pm-item">
-                  <i class="fa-solid fa-play"></i>
-                  <div>
-                    <span class="pm-label">Total Training</span>
-                    <strong>16 Hours Live Online</strong>
-                  </div>
-                </div>
-                <div class="pm-item">
-                  <i class="fa-solid fa-award"></i>
-                  <div>
-                    <span class="pm-label">Included</span>
-                    <strong>Project &amp; Certificate</strong>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive Card Tabs -->
-              <div class="program-tabs-wrap" data-card-tabs>
-                <div class="program-tab-bar" role="tablist">
-                  <button type="button" class="program-tab-btn active" data-tab-target="genai-learn">
-                    <i class="fa-solid fa-layer-group"></i> What You'll Learn (10)
-                  </button>
-                  <button type="button" class="program-tab-btn" data-tab-target="genai-why">
-                    <i class="fa-solid fa-rocket"></i> Why Join &amp; Eligibility
-                  </button>
-                </div>
-
-                <div class="program-tab-pane active" id="genai-learn">
-                  <ul class="program-list compact-2col">
-                    <li><i class="fa-solid fa-check"></i> AI Fundamentals (Intro to AI)</li>
-                    <li><i class="fa-solid fa-check"></i> Generative AI Concepts &amp; Models</li>
-                    <li><i class="fa-solid fa-check"></i> AI Tools &amp; Applications</li>
-                    <li><i class="fa-solid fa-check"></i> Prompt Engineering</li>
-                    <li><i class="fa-solid fa-check"></i> AI-Powered Website Development</li>
-                    <li><i class="fa-solid fa-check"></i> Introduction to LLMs</li>
-                    <li><i class="fa-solid fa-check"></i> LLM Development Basics</li>
-                    <li><i class="fa-solid fa-check"></i> Automation with AI</li>
-                    <li><i class="fa-solid fa-check"></i> Hands-on Implementation</li>
-                    <li><i class="fa-solid fa-check"></i> Real-World Project Development</li>
-                  </ul>
-                </div>
-
-                <div class="program-tab-pane" id="genai-why">
-                  <ul class="program-list">
-                    <li><i class="fa-solid fa-check"></i> Learn from Highly Qualified AI &amp; ML Trainers</li>
-                    <li><i class="fa-solid fa-check"></i> Corporate Industry Experience &amp; Hands-on Practicals</li>
-                    <li><i class="fa-solid fa-check"></i> Learn from the Comfort of Your Home</li>
-                    <li><i class="fa-solid fa-check"></i> Build Real Applications + Daily Session Recordings</li>
-                    <li><i class="fa-solid fa-check"></i> Certificate of Completion Included</li>
-                  </ul>
-                  <div class="eligibility-note">
-                    <i class="fa-solid fa-user-graduate"></i>
-                    <div>
-                      <strong>Who Can Join?</strong>
-                      <span>Students &amp; Graduates — especially <em>Engineering, BCA and MCA students</em>.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Fee Strip -->
-              <div class="fee-banner">
-                <div class="fee-tier">
-                  <span class="fee-label">Individual Enrollment</span>
-                  <strong class="fee-price">₹999</strong>
-                </div>
-                <div class="fee-divider"></div>
-                <div class="fee-tier highlight">
-                  <span class="fee-label">Group of 10+ Students</span>
-                  <strong class="fee-price">₹799 <small>/ student</small></strong>
-                </div>
-              </div>
-
-              <div class="program-actions">
-                <button type="button" class="btn btn-primary select-program-btn" data-program="genai-2027">
-                  <span>Register for GenAI 2027</span>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Program 2: 6-Month Certified Industrial Internship -->
-          <article class="program-card internship-program-card">
-            <!-- Visual Card Cover -->
-            <div class="program-cover internship-cover">
-              <div class="internship-cover-art">
-                <div class="program-top">
-                  <span class="program-pill purple"><i class="fa-solid fa-briefcase"></i> Industrial Internship</span>
-                  <span class="program-badge green"><i class="fa-solid fa-certificate"></i> Certified Program</span>
-                </div>
-                <div class="cover-tech-orbit">
-                  <span><i class="fa-brands fa-java"></i> Java</span>
-                  <span><i class="fa-solid fa-leaf"></i> Spring Boot</span>
-                  <span><i class="fa-brands fa-react"></i> React / Angular</span>
-                  <span><i class="fa-brands fa-docker"></i> Docker &amp; K8s</span>
-                  <span><i class="fa-solid fa-wand-magic-sparkles"></i> GenAI</span>
-                </div>
-                <div class="cover-brand-caption">RecPro Java Full Stack Development • Work From Home</div>
-              </div>
-            </div>
-
-            <div class="program-body">
-              <h3 class="program-title">6-Month Certified Industrial Internship – RecPro Java Full Stack Development</h3>
-              <p class="program-lead">
-                Looking to build industry-ready skills and real-world projects? Join this 6-month hands-on industrial
-                internship program mentored by <strong>Rehan Sir (Rehan Chougale) &amp; Team</strong>.
-              </p>
-
-              <!-- 4-Stat Quick Specs -->
-              <div class="program-meta-grid">
-                <div class="pm-item">
-                  <i class="fa-regular fa-calendar"></i>
-                  <div>
-                    <span class="pm-label">Duration</span>
-                    <strong>6 Months</strong>
-                  </div>
-                </div>
-                <div class="pm-item">
-                  <i class="fa-solid fa-house-laptop"></i>
-                  <div>
-                    <span class="pm-label">Mode</span>
-                    <strong>Work From Home (Online)</strong>
-                  </div>
-                </div>
-                <div class="pm-item">
-                  <i class="fa-solid fa-code-branch"></i>
-                  <div>
-                    <span class="pm-label">Focus</span>
-                    <strong>Project-Driven Learning</strong>
-                  </div>
-                </div>
-                <div class="pm-item">
-                  <i class="fa-solid fa-award"></i>
-                  <div>
-                    <span class="pm-label">Certification</span>
-                    <strong>Certified Internship</strong>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive Card Tabs -->
-              <div class="program-tabs-wrap" data-card-tabs>
-                <div class="program-tab-bar" role="tablist">
-                  <button type="button" class="program-tab-btn active" data-tab-target="int-stack">
-                    <i class="fa-solid fa-laptop-code"></i> Tech Stack Covered (7)
-                  </button>
-                  <button type="button" class="program-tab-btn" data-tab-target="int-highlights">
-                    <i class="fa-solid fa-thumbtack"></i> Highlights &amp; Mentorship
-                  </button>
-                </div>
-
-                <div class="program-tab-pane active" id="int-stack">
-                  <div class="stack-checklist">
-                    <div class="stack-item"><i class="fa-brands fa-java"></i> Java &amp; Advanced Java</div>
-                    <div class="stack-item"><i class="fa-solid fa-leaf"></i> Spring Boot &amp; Microservices</div>
-                    <div class="stack-item"><i class="fa-brands fa-react"></i> React.js / Angular (Full Stack)</div>
-                    <div class="stack-item"><i class="fa-solid fa-code"></i> .NET &amp; C#</div>
-                    <div class="stack-item"><i class="fa-solid fa-database"></i> Databases &amp; REST APIs</div>
-                    <div class="stack-item"><i class="fa-brands fa-docker"></i> Docker &amp; Kubernetes</div>
-                    <div class="stack-item stack-item-wide"><i class="fa-solid fa-wand-magic-sparkles"></i> Generative AI &amp; AI-Powered Web Tools</div>
-                  </div>
-                </div>
-
-                <div class="program-tab-pane" id="int-highlights">
-                  <ul class="program-list">
-                    <li><i class="fa-solid fa-check"></i> <strong>Duration:</strong> 6 Months intensive hands-on industrial training</li>
-                    <li><i class="fa-solid fa-check"></i> <strong>Mode:</strong> Work From Home (Online) with live team mentorship</li>
-                    <li><i class="fa-solid fa-check"></i> <strong>Focus:</strong> Practical, project-driven learning &amp; real-world application development</li>
-                    <li><i class="fa-solid fa-check"></i> <strong>Certification:</strong> Official Certified Industrial Internship</li>
-                    <li><i class="fa-solid fa-check"></i> <strong>Mentors:</strong> Rehan Sir (Rehan Chougale) &amp; RO Softwares Engineering Team</li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Mentorship Strip (mirrors Fee Banner height & visual balance) -->
-              <div class="mentor-callout">
-                <div class="mentor-avatar-badge"><i class="fa-solid fa-chalkboard-user"></i></div>
-                <div>
-                  <strong>Mentored by Rehan Sir (Rehan Chougale) &amp; Team</strong>
-                  <span>Build real-world production projects • Certified Industrial Internship</span>
-                </div>
-              </div>
-
-              <div class="program-actions">
-                <button type="button" class="btn btn-primary select-program-btn" data-program="internship-java-fullstack">
-                  <span>Register Now for Internship</span>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Online Program Registration Section -->
-    <section class="section section-alt" id="register">
-      <div class="container">
-        <div class="register-layout">
-          <div class="register-info-panel">
-            <span class="tagline">ONLINE REGISTRATION</span>
-            <h2 class="section-title">Reserve Your Seat Today</h2>
-            <p class="contact-desc">
-              Register directly on our platform for the <strong>GenAI 2027 Crash Course</strong> or the
-              <strong>6-Month Certified Industrial Internship</strong>. All registrations are securely saved and
-              confirmed with a unique registration ID.
-            </p>
-
-            <div class="register-steps-list">
-              <div class="reg-step">
-                <span class="reg-step-num">1</span>
-                <div>
-                  <strong>Choose Your Program</strong>
-                  <span>Select GenAI 2027 (Individual or Group) or the 6-Month Java Full Stack Internship.</span>
-                </div>
-              </div>
-              <div class="reg-step">
-                <span class="reg-step-num">2</span>
-                <div>
-                  <strong>Submit Your Academic / Contact Details</strong>
-                  <span>Provide your active WhatsApp number and email for batch links &amp; updates.</span>
-                </div>
-              </div>
-              <div class="reg-step">
-                <span class="reg-step-num">3</span>
-                <div>
-                  <strong>Instant Registration Code</strong>
-                  <span>Receive your unique RO Softwares Registration ID immediately upon submission.</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="confidentiality-box">
-              <i class="fa-solid fa-database"></i>
-              <span>Saved securely to the RO Softwares database. Our coordinators will reach out on WhatsApp &amp; email.</span>
-            </div>
-          </div>
-
-          <div class="contact-form-panel">
-            <form class="clean-form" id="registrationForm">
-              <h3>Program Registration Form</h3>
-              <p>Fill in your details below to enroll in a course or apply for the industrial internship.</p>
-
-              <!-- Program Selector Cards -->
-              <div class="form-group">
-                <label>Select Program *</label>
-                <div class="program-radio-group">
-                  <label class="program-radio-option">
-                    <input type="radio" name="program" value="genai-2027" checked />
-                    <div class="pro-content">
-                      <span class="pro-title"><i class="fa-solid fa-wand-magic-sparkles"></i> GenAI 2027 Course</span>
-                      <span class="pro-sub">10 Days • Starts 7 Dec 2026 • ₹999 / ₹799</span>
-                    </div>
-                  </label>
-                  <label class="program-radio-option">
-                    <input type="radio" name="program" value="internship-java-fullstack" />
-                    <div class="pro-content">
-                      <span class="pro-title"><i class="fa-solid fa-briefcase"></i> 6-Month Internship</span>
-                      <span class="pro-sub">RecPro Java Full Stack • WFH Certified</span>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <!-- GenAI Fee Tier Option (Visible when GenAI 2027 is selected) -->
-              <div class="form-group" id="enrollmentTypeGroup">
-                <label for="regEnrollmentType">Enrollment Type (GenAI 2027) *</label>
-                <select id="regEnrollmentType">
-                  <option value="individual">Individual Enrollment — ₹999</option>
-                  <option value="group_10_plus">Group of 10+ Students — ₹799 per student</option>
-                </select>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="regFullName">Full Name *</label>
-                  <input type="text" id="regFullName" required placeholder="e.g. Aarav Patil" />
-                </div>
-                <div class="form-group">
-                  <label for="regPhone">WhatsApp / Phone *</label>
-                  <input type="tel" id="regPhone" required placeholder="+91 98765 43210" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="regEmail">Email Address *</label>
-                  <input type="email" id="regEmail" required placeholder="aarav@example.com" />
-                </div>
-                <div class="form-group">
-                  <label for="regCity">City / Location</label>
-                  <input type="text" id="regCity" placeholder="e.g. Kolhapur / Pune" />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="regCollege">College / University / Company *</label>
-                  <input type="text" id="regCollege" required placeholder="e.g. XYZ College of Engineering" />
-                </div>
-                <div class="form-group">
-                  <label for="regQualification">Degree &amp; Current Status *</label>
-                  <select id="regQualification" required>
-                    <option value="">Select qualification...</option>
-                    <option value="Engineering (B.E / B.Tech)">Engineering (B.E / B.Tech)</option>
-                    <option value="BCA">BCA</option>
-                    <option value="MCA">MCA</option>
-                    <option value="B.Sc / M.Sc (CS / IT)">B.Sc / M.Sc (CS / IT)</option>
-                    <option value="Graduate / Job Seeker">Graduate / Job Seeker</option>
-                    <option value="Working Professional">Working Professional</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="regNotes">Additional Notes / Group Details (Optional)</label>
-                <textarea id="regNotes" rows="3"
-                  placeholder="Share your current year, group member count (if group enrollment), or any questions..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block" id="regSubmitBtn">
-                <span>Complete Registration</span>
-                <i class="fa-solid fa-circle-check"></i>
+            <div class="gallery-box project-screens-wrapper">
+              <button type="button" class="gallery-stage screen-display" aria-label="Open full Team Tameer screenshot">
+                <img src="/projects/tameer1.png" alt="Team Tameer Grand Stage Arena" class="gallery-main-img active-preview-img"
+                  loading="lazy" width="540" height="290" />
+                <span class="gallery-zoom-chip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                  <span>Expand</span>
+                </span>
               </button>
-
-              <div class="form-feedback hidden" id="regFeedback">
-                <i class="fa-solid fa-circle-check"></i>
-                <div id="regFeedbackText">Registration submitted successfully!</div>
-              </div>
-
-              <div class="form-error hidden" id="regError">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <span id="regErrorText">Please check your details and try again.</span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Case Studies (Clean & Uniform) -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="tagline">PROVEN WORK</span>
-          <h2 class="section-title">Featured Projects & Case Studies</h2>
-          <p class="section-subtitle">Real software delivered and battle-tested under live operational demands.</p>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- Project 1: Quiz Engine (Team Tameer) -->
-          <div class="case-card tameer-featured-card">
-            <div class="case-top">
-              <span class="case-pill">Live Event Platform</span>
-              <span class="case-client">Organized by Team Tameer</span>
-            </div>
-            <h3 class="case-title">Team Tameer — State-Level Digital Quiz & Live Stage Arena</h3>
-
-            <!-- Real Project Screenshots Showcase -->
-            <div class="project-screens-wrapper">
-              <div class="screen-display" id="tameerScreenDisplay" title="Click to view full screenshot">
-                <img src="projects/tameer1.png" alt="State-Level GK Quiz Contest 2026 - Grand Stage Arena"
-                  class="active-preview-img" id="currentTameerImg" />
-                <div class="screen-overlay-badge">
-                  <span class="zoom-btn"><i class="fa-solid fa-expand"></i> Click to Zoom</span>
-                </div>
-              </div>
-              <div class="screen-thumb-bar">
-                <button type="button" class="thumb-tab active" data-target="tameer" data-src="projects/tameer1.png"
-                  data-caption="Team Tameer - Official State Championship Grand Stage Arena">
-                  <img src="projects/tameer1.png" alt="Thumbnail 1" class="thumb-mini" />
+              <div class="gallery-tabs" role="tablist" aria-label="Team Tameer screenshots">
+                <button type="button" class="thumb-tab active" data-src="/projects/tameer1.png"
+                  data-caption="Team Tameer — State Championship Grand Stage Arena">
+                  <img src="/projects/tameer1.png" alt="" class="thumb-mini" loading="lazy" />
                   <span>Grand Arena</span>
                 </button>
-                <button type="button" class="thumb-tab" data-target="tameer" data-src="projects/tameer2.png"
-                  data-caption="Team Tameer - Live Buzzer Round & Question Controller">
-                  <img src="projects/tameer2.png" alt="Thumbnail 2" class="thumb-mini" />
+                <button type="button" class="thumb-tab" data-src="/projects/tameer2.png"
+                  data-caption="Team Tameer — Live Buzzer Round & Question Controller">
+                  <img src="/projects/tameer2.png" alt="" class="thumb-mini" loading="lazy" />
                   <span>Buzzer Round</span>
                 </button>
-                <button type="button" class="thumb-tab" data-target="tameer" data-src="projects/tameer3.png"
-                  data-caption="Team Tameer - Tournament Progression Tree (34 Schools)">
-                  <img src="projects/tameer3.png" alt="Thumbnail 3" class="thumb-mini" />
+                <button type="button" class="thumb-tab" data-src="/projects/tameer3.png"
+                  data-caption="Team Tameer — Tournament Progression Tree (34 Schools)">
+                  <img src="/projects/tameer3.png" alt="" class="thumb-mini" loading="lazy" />
                   <span>Tournament Tree</span>
                 </button>
               </div>
             </div>
+          </article>
 
-            <p class="case-desc">
-              Provided complete end-to-end technical infrastructure, real-time exam portal, and on-ground operational
-              support for a large-scale statewide quiz competition organized by Team Tameer. Handled thousands of
-              concurrent participants with instant scoring and live projector leaderboards without a single second of
-              downtime.
-            </p>
-            <div class="case-features">
-              <div class="cf-item"><i class="fa-solid fa-check"></i> 10,000+ Students Handled Simultaneously</div>
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Anti-Cheat & Tab-Switch Detection</div>
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Zero Downtime & On-Ground Monitoring</div>
-            </div>
-            <div class="tech-pills">
-              <span>Node.js</span>
-              <span>WebSockets</span>
-              <span>Redis</span>
-              <span>Anti-Cheat Guard</span>
-              <span>On-Site Support</span>
-            </div>
-          </div>
+          <!-- Case Study 2: RV Fitness -->
+          <article class="card case-study reveal">
+            <div>
+              <div class="case-meta">
+                <span class="case-tag">Fitness SaaS &amp; Web</span>
+                <span class="case-client">Client: RV Fitness</span>
+              </div>
+              <h3 class="case-title">RV Fitness — Web Platform &amp; Membership System</h3>
 
-          <!-- Project 2: Gym Platform (RV Fitness) -->
-          <div class="case-card gym-featured-card">
-            <div class="case-top">
-              <span class="case-pill">Fitness SaaS & Web</span>
-              <span class="case-client">Client: RV Fitness</span>
-            </div>
-            <h3 class="case-title">RV Fitness — Complete Web Platform & Management System</h3>
-
-            <!-- Real Project Screenshots Interactive Showcase -->
-            <div class="project-screens-wrapper">
-              <div class="screen-display" id="gymScreenDisplay" title="Click to view full screenshot">
-                <img src="projects/Gym.png" alt="RV Fitness Web Platform - Pricing & Hero" class="active-preview-img"
-                  id="currentGymImg" />
-                <div class="screen-overlay-badge">
-                  <span class="zoom-btn"><i class="fa-solid fa-expand"></i> Click to Zoom</span>
+              <div class="case-facts">
+                <div class="case-fact">
+                  <span class="case-fact-label">Problem</span>
+                  <p>Paper member registers made tracking monthly, half-yearly, and yearly renewals slow and error-prone.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label">What We Built</span>
+                  <p>A responsive website and member dashboard with tiered pricing (&#8377;1,500/mo, &#8377;7,500/6-mo,
+                    &#8377;12,000/yr), QR passes, and WhatsApp alerts.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label">Result</span>
+                  <p>Replaced physical registries with automated renewal reminders and faster front-desk check-ins.</p>
                 </div>
               </div>
-              <div class="screen-thumb-bar">
-                <button type="button" class="thumb-tab active" data-src="projects/Gym.png"
-                  data-caption="RV Fitness - Landing & Membership Pricing">
-                  <img src="projects/Gym.png" alt="Thumbnail 1" class="thumb-mini" />
-                  <span>Landing & Pricing</span>
-                </button>
-                <button type="button" class="thumb-tab" data-src="projects/Gym1.png"
-                  data-caption="RV Fitness - Core Principles & Training Studio">
-                  <img src="projects/Gym1.png" alt="Thumbnail 2" class="thumb-mini" />
-                  <span>Principles & Studio</span>
-                </button>
+
+              <div class="tech-list">
+                <span>Web Application</span>
+                <span>Pricing Engine</span>
+                <span>WhatsApp Alerts</span>
+                <span>PWA Mobile</span>
+                <span>Admin Suite</span>
               </div>
             </div>
 
-            <p class="case-desc">
-              Designed and built the full digital presence and management system for <strong>RV Fitness</strong>.
-              Replaced physical paper logs with an automated digital workflow featuring dynamic membership tiers
-              (₹1,500/mo, ₹7,500/6-mo, ₹12,000/yr), class scheduling, and member communication.
-            </p>
-            <div class="case-features">
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Digital Tiered Membership & Pricing Portal</div>
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Automated WhatsApp Renewal Alerts</div>
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Responsive Mobile & Tablet Experience</div>
+            <div class="gallery-box project-screens-wrapper">
+              <button type="button" class="gallery-stage screen-display" aria-label="Open full RV Fitness screenshot">
+                <img src="/projects/Gym.png" alt="RV Fitness Landing and Pricing" class="gallery-main-img active-preview-img"
+                  loading="lazy" width="540" height="290" />
+                <span class="gallery-zoom-chip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                  <span>Expand</span>
+                </span>
+              </button>
+              <div class="gallery-tabs" role="tablist" aria-label="RV Fitness screenshots">
+                <button type="button" class="thumb-tab active" data-src="/projects/Gym.png"
+                  data-caption="RV Fitness — Landing & Membership Pricing">
+                  <img src="/projects/Gym.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Landing &amp; Pricing</span>
+                </button>
+                <button type="button" class="thumb-tab" data-src="/projects/Gym1.png"
+                  data-caption="RV Fitness — Core Principles & Training Studio">
+                  <img src="/projects/Gym1.png" alt="" class="thumb-mini" loading="lazy" />
+                  <span>Principles &amp; Studio</span>
+                </button>
+              </div>
             </div>
-            <div class="tech-pills">
-              <span>Modern Web App</span>
-              <span>Pricing Engine</span>
-              <span>WhatsApp Alerts</span>
-              <span>PWA Mobile</span>
-              <span>Admin Suite</span>
+          </article>
+
+          <!-- Custom Portals Card -->
+          <article class="card portal-card reveal">
+            <div>
+              <div class="case-meta">
+                <span class="case-tag">Custom Software</span>
+                <span class="case-client">Startups &amp; Businesses</span>
+              </div>
+              <h3 class="case-title">Tailored Business Portals &amp; Workflow Systems</h3>
+              <p class="section-lead">
+                Need an internal portal, inventory tracker, or booking system? We turn paper notes and spreadsheets into
+                clean web software built around your exact rules.
+              </p>
+            </div>
+            <ul class="portal-points">
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Built to your exact business logic</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Role-based access control (RBAC)</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Automated PDF reports &amp; cloud backups</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES (Build / Automate / Grow merged with 6 capabilities) -->
+    <section class="section section-subtle" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services</span>
+          <h2 class="section-title">Build, automate, and grow with one team</h2>
+          <p class="section-lead">Three focused stages covering everything from initial UI to launch-day support.</p>
+        </div>
+
+        <div class="services-pillars">
+
+          <!-- 01 Build -->
+          <div class="card pillar-group reveal">
+            <div class="pillar-head">
+              <span class="pillar-step">01 &bull; Build</span>
+              <h3>Clean Web Products</h3>
+              <p>Fast, responsive applications engineered with clear structure.</p>
+            </div>
+            <div class="service-list">
+              <div class="service-item">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                </div>
+                <div>
+                  <h4>Full-Stack Web Development</h4>
+                  <p>Custom websites, PWAs, and dashboards built for speed and accessibility.</p>
+                </div>
+              </div>
+              <div class="service-item">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+                </div>
+                <div>
+                  <h4>Live Event &amp; Quiz Engines</h4>
+                  <p>High-concurrency exam platforms with timers, anti-cheat, and live leaderboards.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Project 3: Custom Business Software -->
-          <div class="case-card">
-            <div class="case-top">
-              <span class="case-pill">Custom Software</span>
-              <span class="case-client">Startups & Enterprises</span>
+          <!-- 02 Automate -->
+          <div class="card pillar-group reveal">
+            <div class="pillar-head">
+              <span class="pillar-step">02 &bull; Automate</span>
+              <h3>Fewer Manual Tasks</h3>
+              <p>Replace paper registers and repetitive follow-ups with software.</p>
             </div>
-            <h3 class="case-title">Tailored Business Portals & Workflow Systems</h3>
-            <p class="case-desc">
-              Bespoke web applications built around clients' specific operational requirements. Whether it's an internal
-              company portal, inventory management, or customer booking system, we transform paper notes into reliable,
-              secure software.
-            </p>
-            <div class="case-features">
-              <div class="cf-item"><i class="fa-solid fa-check"></i> 100% Customized to Client Business Logic</div>
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Role-Based Access Control (RBAC)</div>
-              <div class="cf-item"><i class="fa-solid fa-check"></i> Automated PDF Reports & Cloud Backup</div>
+            <div class="service-list">
+              <div class="service-item">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                </div>
+                <div>
+                  <h4>Gym &amp; Club Management</h4>
+                  <p>Digital memberships, QR attendance check-ins, and renewal tracking.</p>
+                </div>
+              </div>
+              <div class="service-item">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
+                </div>
+                <div>
+                  <h4>Bespoke Business Portals</h4>
+                  <p>Private web portals with role permissions and exportable reports.</p>
+                </div>
+              </div>
             </div>
-            <div class="tech-pills">
-              <span>Full-Stack Web</span>
-              <span>PostgreSQL / MongoDB</span>
-              <span>REST APIs</span>
-              <span>Cloud VPS</span>
+          </div>
+
+          <!-- 03 Grow -->
+          <div class="card pillar-group reveal">
+            <div class="pillar-head">
+              <span class="pillar-step">03 &bull; Grow</span>
+              <h3>Reliable Operations</h3>
+              <p>Integrations and hands-on support that keep launches smooth.</p>
+            </div>
+            <div class="service-list">
+              <div class="service-item">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 22v-5" /><path d="M9 8V2" /><path d="M15 8V2" /><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></svg>
+                </div>
+                <div>
+                  <h4>API &amp; Payment Gateways</h4>
+                  <p>Razorpay, Stripe, WhatsApp Cloud API, and automated billing workflows.</p>
+                </div>
+              </div>
+              <div class="service-item">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                </div>
+                <div>
+                  <h4>On-Site &amp; Cloud Support</h4>
+                  <p>Direct technical monitoring during live competitions and product launches.</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -796,293 +427,253 @@
       </div>
     </section>
 
-    <!-- Team & Leadership Showcase (Hierarchical Weightage Sequence) -->
-    <section class="section section-alt" id="team">
+    <!-- 5. PROCESS (4 Steps from Paper to Launch) -->
+    <section class="section paper-grid" id="process">
       <div class="container">
-        <div class="section-header text-center">
-          <span class="tagline">EXECUTIVE LEADERSHIP & CORE ENGINEERING</span>
-          <h2 class="section-title">Meet Our Team</h2>
-          <p class="section-subtitle">Dedicated leadership, senior software architects, and analyst developers working
-            together to turn complex business ideas into robust production software.</p>
-        </div>
-
-        <!-- Interactive Category Filter Tabs -->
-        <div class="team-filter-bar">
-          <button type="button" class="team-filter-btn active" data-filter="all">
-            <i class="fa-solid fa-users"></i> All Members <span class="filter-count">6</span>
-          </button>
-          <button type="button" class="team-filter-btn" data-filter="executive">
-            <i class="fa-solid fa-crown"></i> Executive Leadership <span class="filter-count">2</span>
-          </button>
-          <button type="button" class="team-filter-btn" data-filter="senior">
-            <i class="fa-solid fa-code"></i> Software Developers <span class="filter-count">2</span>
-          </button>
-          <button type="button" class="team-filter-btn" data-filter="analyst">
-            <i class="fa-solid fa-chart-line"></i> Analyst Developers <span class="filter-count">2</span>
-          </button>
-        </div>
-
-        <!-- Compact Unified Team Grid (Sequence by Post Weightage) -->
-        <div class="team-compact-grid">
-
-          <!-- 1. Mr. Rehan Chougle: CEO & Senior Software Developer -->
-          <div class="team-card-compact exec-lead-card" data-category="executive">
-            <div class="tc-top">
-              <div class="tc-avatar-frame ceo-ring">
-                <img src="REHAN PROFILE.jpg" alt="Mr. Rehan Chougle - CEO and Senior Software Developer"
-                  class="tc-headshot headshot-rehan" />
-              </div>
-              <div class="tc-meta">
-                <span class="tc-role-badge ceo-badge"><i class="fa-solid fa-crown"></i> CEO & Tech Lead</span>
-                <h3 class="tc-name">Mr. Rehan Chougle</h3>
-                <div class="tc-title">CEO & Senior Software Developer</div>
-              </div>
-            </div>
-            <p class="tc-bio">Directs overall corporate vision, technology strategy, high-concurrency event reliability,
-              and enterprise cloud architecture.</p>
-            <div class="tc-skills">
-              <span>System Architecture</span>
-              <span>Distributed Cloud</span>
-              <span>High Concurrency</span>
-            </div>
-          </div>
-
-          <!-- 2. Ms. Shweta Satpute: Managing Director & Content Designer -->
-          <div class="team-card-compact exec-lead-card" data-category="executive">
-            <div class="tc-top">
-              <div class="tc-avatar-frame md-ring">
-                <img src="Team/satpute.png" alt="Ms. Shweta Satpute - Content Designer and Managing Director"
-                  class="tc-headshot headshot-satpute" />
-              </div>
-              <div class="tc-meta">
-                <span class="tc-role-badge md-badge"><i class="fa-solid fa-gem"></i> Managing Director</span>
-                <h3 class="tc-name">Ms. Shweta Satpute</h3>
-                <div class="tc-title">Content Designer & Managing Director</div>
-              </div>
-            </div>
-            <p class="tc-bio">Directs executive operations, client governance, brand architecture, and modern UI/UX
-              digital content strategies.</p>
-            <div class="tc-skills">
-              <span>Executive Governance</span>
-              <span>UI/UX Strategy</span>
-              <span>Brand Voice</span>
-            </div>
-          </div>
-
-          <!-- 3. Mr. Abhijeet Gaikwad: Software Developer -->
-          <div class="team-card-compact dev-card" data-category="senior">
-            <div class="tc-top">
-              <div class="tc-avatar-frame cyan-ring">
-                <img src="Team/Abhijeet.png" alt="Mr. Abhijeet Gaikwad - Software Developer"
-                  class="tc-headshot headshot-abhijeet" />
-              </div>
-              <div class="tc-meta">
-                <span class="tc-role-badge dev-badge"><i class="fa-solid fa-code"></i> Software Developer</span>
-                <h3 class="tc-name">Mr. Abhijeet Gaikwad</h3>
-                <div class="tc-title">Software Developer</div>
-              </div>
-            </div>
-            <p class="tc-bio">Specializes in scalable full-stack web applications, real-time concurrency engines, and
-              resilient database architectures.</p>
-            <div class="tc-skills">
-              <span>Full-Stack Web</span>
-              <span>Node.js</span>
-              <span>Real-Time Ops</span>
-            </div>
-          </div>
-
-          <!-- 4. Mr. Kartikesh Kolekar: Software Developer -->
-          <div class="team-card-compact dev-card" data-category="senior">
-            <div class="tc-top">
-              <div class="tc-avatar-frame indigo-ring">
-                <img src="Team/kartikesh.png" alt="Mr. Kartikesh Kolekar - Software Developer"
-                  class="tc-headshot headshot-kartikesh" />
-              </div>
-              <div class="tc-meta">
-                <span class="tc-role-badge dev-badge"><i class="fa-solid fa-layer-group"></i> Software Developer</span>
-                <h3 class="tc-name">Mr. Kartikesh Kolekar</h3>
-                <div class="tc-title">Software Developer</div>
-              </div>
-            </div>
-            <p class="tc-bio">Engineers scalable microservices, complex API integrations, database tuning, and
-              zero-bottleneck cloud VPS deployments.</p>
-            <div class="tc-skills">
-              <span>Microservices</span>
-              <span>REST / Sockets</span>
-              <span>DevOps & VPS</span>
-            </div>
-          </div>
-
-          <!-- 5. Mr. Pawadi Kanal: Analyst Developer -->
-          <div class="team-card-compact analyst-card" data-category="analyst">
-            <div class="tc-top">
-              <div class="tc-avatar-frame teal-ring">
-                <img src="Team/kanal.png" alt="Mr. Pawadi Kanal - Analyst Developer"
-                  class="tc-headshot headshot-kanal" />
-              </div>
-              <div class="tc-meta">
-                <span class="tc-role-badge analyst-badge"><i class="fa-solid fa-chart-line"></i> Analyst
-                  Developer</span>
-                <h3 class="tc-name">Mr. Pawadi Kanal</h3>
-                <div class="tc-title">Analyst Developer</div>
-              </div>
-            </div>
-            <p class="tc-bio">Blueprints precise system logic, engineers functional prototypes, and validates business
-              requirements with test automation.</p>
-            <div class="tc-skills">
-              <span>System Analysis</span>
-              <span>Feature Prototypes</span>
-              <span>Testing & QA</span>
-            </div>
-          </div>
-
-          <!-- 6. Mr. Tejas Buva: Analyst Developer -->
-          <div class="team-card-compact analyst-card" data-category="analyst">
-            <div class="tc-top">
-              <div class="tc-avatar-frame emerald-ring">
-                <img src="Team/Tejas.png" alt="Mr. Tejas Buwa - Analyst Developer" class="tc-headshot headshot-tejas" />
-              </div>
-              <div class="tc-meta">
-                <span class="tc-role-badge analyst-badge"><i class="fa-solid fa-magnifying-glass-chart"></i> Analyst
-                  Developer</span>
-                <h3 class="tc-name">Mr. Tejas Buwa</h3>
-                <div class="tc-title">Analyst Developer</div>
-              </div>
-            </div>
-            <p class="tc-bio">Optimizes client workflows, software quality metrics, data analytics, and automated
-              digital customer solutions.</p>
-            <div class="tc-skills">
-              <span>Workflow Ops</span>
-              <span>Data Analytics</span>
-              <span>Quality Control</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Direct Team Collaboration Callout -->
-        <div class="team-callout">
-          <div class="callout-text">
-            <h3>Work Directly With Our Core Team</h3>
-            <p>From executive strategy and creative content design to senior full-stack development and rigorous
-              analysis, our complete team collaborates directly with you at every stage.</p>
-          </div>
-          <a href="#contact" class="btn btn-primary">
-            <span>Collaborate With Us</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-Step Process -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="tagline">HOW WE WORK</span>
-          <h2 class="section-title">From Concept on Paper to Code</h2>
-          <p class="section-subtitle">A straightforward 4-step journey with total transparency.</p>
+        <div class="section-head">
+          <span class="eyebrow">How We Work</span>
+          <h2 class="section-title">From paper notes to launch in 4 steps</h2>
+          <p class="section-lead">Clear milestones, weekly demos, and direct communication with the engineers building your product.</p>
         </div>
 
         <div class="process-grid">
-          <div class="process-card">
-            <div class="step-num">01</div>
-            <h4>Concept on Paper</h4>
-            <p>You share your notes, rough sketches, or business idea. We break it down into clean technical
-              requirements.</p>
+          <div class="card process-card reveal">
+            <div class="process-num-row">
+              <span class="process-num">01</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+            </div>
+            <h3>Concept on Paper</h3>
+            <p>Share your rough notes or sketches. We turn them into a clear scope and technical plan.</p>
           </div>
 
-          <div class="process-card">
-            <div class="step-num">02</div>
-            <h4>Design & Prototype</h4>
-            <p>We create clean, interactive UI mockups so you can see and approve the layout before coding starts.</p>
+          <div class="card process-card reveal">
+            <div class="process-num-row">
+              <span class="process-num">02</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" /></svg>
+            </div>
+            <h3>Design &amp; Prototype</h3>
+            <p>Review clean UI layouts and user flows early so every screen makes sense before coding starts.</p>
           </div>
 
-          <div class="process-card">
-            <div class="step-num">03</div>
-            <h4>Agile Development</h4>
-            <p>Weekly build sprints with regular live demos, thorough testing, and secure database integrations.</p>
+          <div class="card process-card reveal">
+            <div class="process-num-row">
+              <span class="process-num">03</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+            </div>
+            <h3>Agile Build</h3>
+            <p>Weekly sprints with working previews, database setup, and thorough testing across devices.</p>
           </div>
 
-          <div class="process-card">
-            <div class="step-num">04</div>
-            <h4>Launch & Support</h4>
-            <p>Deployment on fast cloud servers with documentation, training, and ongoing technical maintenance.</p>
+          <div class="card process-card reveal">
+            <div class="process-num-row">
+              <span class="process-num">04</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+            </div>
+            <h3>Launch &amp; Support</h3>
+            <p>Cloud deployment, team walkthroughs, and dependable maintenance after go-live.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Clean Contact Section -->
-    <section class="section section-alt" id="contact">
+    <!-- 6. TEAM (Compact, Equal-Sized Cards) -->
+    <section class="section section-subtle" id="team">
       <div class="container">
-        <div class="contact-layout">
+        <div class="section-head">
+          <span class="eyebrow">Team</span>
+          <h2 class="section-title">The 6 engineers behind RO Softwares</h2>
+          <p class="section-lead">You work directly with the leadership, developers, and analysts shipping your software.</p>
+        </div>
 
-          <div class="contact-info-panel">
-            <span class="tagline">GET IN TOUCH</span>
-            <h2 class="section-title">Let's Discuss Your Next Project</h2>
-            <p class="contact-desc">
-              Whether you have an idea sketched on paper or need a complete platform for your gym, event, or business,
-              we're ready to engineer it.
+        <div class="team-grid">
+          <article class="card team-card reveal">
+            <div class="team-head">
+              <div class="team-avatar">
+                <img src="/REHAN PROFILE.jpg" alt="Mr. Rehan Chougale" loading="lazy" width="56" height="56" />
+              </div>
+              <div>
+                <h3 class="team-name">Mr. Rehan Chougale</h3>
+                <p class="team-role">CEO &amp; Senior Software Developer</p>
+              </div>
+            </div>
+            <p class="team-bio">Leads technical strategy, high-concurrency event systems, and cloud architecture.</p>
+            <div class="team-tags">
+              <span>System Architecture</span>
+              <span>Cloud</span>
+              <span>High Concurrency</span>
+            </div>
+          </article>
+
+          <article class="card team-card reveal">
+            <div class="team-head">
+              <div class="team-avatar">
+                <img src="/Team/satpute.png" alt="Ms. Shweta Satpute" loading="lazy" width="56" height="56" />
+              </div>
+              <div>
+                <h3 class="team-name">Ms. Shweta Satpute</h3>
+                <p class="team-role">Managing Director &amp; Content Designer</p>
+              </div>
+            </div>
+            <p class="team-bio">Directs operations, client delivery, and clear UI/UX content structure.</p>
+            <div class="team-tags">
+              <span>Operations</span>
+              <span>UI/UX Content</span>
+              <span>Brand Strategy</span>
+            </div>
+          </article>
+
+          <article class="card team-card reveal">
+            <div class="team-head">
+              <div class="team-avatar">
+                <img src="/Team/Abhijeet.png" alt="Mr. Abhijeet Gaikwad" loading="lazy" width="56" height="56" />
+              </div>
+              <div>
+                <h3 class="team-name">Mr. Abhijeet Gaikwad</h3>
+                <p class="team-role">Software Developer</p>
+              </div>
+            </div>
+            <p class="team-bio">Builds full-stack web applications, real-time sockets, and reliable database layers.</p>
+            <div class="team-tags">
+              <span>Full-Stack Web</span>
+              <span>Node.js</span>
+              <span>Real-Time</span>
+            </div>
+          </article>
+
+          <article class="card team-card reveal">
+            <div class="team-head">
+              <div class="team-avatar">
+                <img src="/Team/kartikesh.png" alt="Mr. Kartikesh Kolekar" loading="lazy" width="56" height="56" />
+              </div>
+              <div>
+                <h3 class="team-name">Mr. Kartikesh Kolekar</h3>
+                <p class="team-role">Software Developer</p>
+              </div>
+            </div>
+            <p class="team-bio">Engineers microservices, third-party API integrations, and cloud VPS deployments.</p>
+            <div class="team-tags">
+              <span>Microservices</span>
+              <span>REST APIs</span>
+              <span>DevOps</span>
+            </div>
+          </article>
+
+          <article class="card team-card reveal">
+            <div class="team-head">
+              <div class="team-avatar">
+                <img src="/Team/kanal.png" alt="Mr. Pawadi Kanal" loading="lazy" width="56" height="56" />
+              </div>
+              <div>
+                <h3 class="team-name">Mr. Pawadi Kanal</h3>
+                <p class="team-role">Analyst Developer</p>
+              </div>
+            </div>
+            <p class="team-bio">Translates requirements into system specs, prototypes, and automated QA checks.</p>
+            <div class="team-tags">
+              <span>System Analysis</span>
+              <span>Prototypes</span>
+              <span>QA Testing</span>
+            </div>
+          </article>
+
+          <article class="card team-card reveal">
+            <div class="team-head">
+              <div class="team-avatar">
+                <img src="/Team/Tejas.png" alt="Mr. Tejas Buwa" loading="lazy" width="56" height="56" />
+              </div>
+              <div>
+                <h3 class="team-name">Mr. Tejas Buwa</h3>
+                <p class="team-role">Analyst Developer</p>
+              </div>
+            </div>
+            <p class="team-bio">Streamlines client workflows, reporting analytics, and quality control.</p>
+            <div class="team-tags">
+              <span>Workflow Ops</span>
+              <span>Analytics</span>
+              <span>Quality Control</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT FORM -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2 class="section-title">Start a project with us</h2>
+            <p class="section-lead">
+              Share what you want to build. We respond within 24 hours.
             </p>
 
-            <div class="contact-channels">
-              <div class="channel-item">
-                <div class="channel-icon"><i class="fa-solid fa-envelope"></i></div>
-                <div>
-                  <span class="channel-label">Email Us Directly</span>
-                  <a href="mailto:contact@rosoftwares.com" class="channel-value">contact@rosoftwares.com</a>
-                </div>
-              </div>
+            <div class="channel-list">
+              <a href="mailto:contact@rosoftwares.com" class="card channel-card">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                </span>
+                <span>
+                  <span class="channel-label">Email</span>
+                  <span class="channel-value">contact@rosoftwares.com</span>
+                </span>
+              </a>
 
-              <div class="channel-item">
-                <div class="channel-icon"><i class="fa-brands fa-whatsapp"></i></div>
-                <div>
-                  <span class="channel-label">WhatsApp Consultation</span>
-                  <a href="https://wa.me/?text=Hi%20RO%20Softwares,%20I%20have%20a%20project%20inquiry" target="_blank"
-                    class="channel-value">Chat with our engineering team</a>
-                </div>
-              </div>
+              <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20RO%20Softwares%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                target="_blank" rel="noopener noreferrer" class="card channel-card">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+                </span>
+                <span>
+                  <span class="channel-label">WhatsApp</span>
+                  <span class="channel-value">Message our team</span>
+                </span>
+              </a>
 
-              <div class="channel-item">
-                <div class="channel-icon"><i class="fa-solid fa-users"></i></div>
-                <div>
-                  <span class="channel-label">Squad Availability</span>
-                  <span class="channel-value text-green">● Open for new projects</span>
-                </div>
+              <div class="card channel-card">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                </span>
+                <span>
+                  <span class="channel-label">Location</span>
+                  <span class="channel-value">Remote Location (Online Worldwide)</span>
+                </span>
               </div>
             </div>
 
-            <div class="confidentiality-box">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>We respect your privacy. All ideas and discussions remain strictly confidential.</span>
+            <div class="privacy-note">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              <span>All project notes and business ideas remain strictly confidential.</span>
             </div>
           </div>
 
-          <div class="contact-form-panel">
-            <form class="clean-form" id="contactForm">
+          <div class="card form-card">
+            <form id="contactForm" novalidate>
               <h3>Send Us a Message</h3>
-              <p>Tell us a bit about what you want to build and we'll reply within 24 hours.</p>
+              <p class="form-sub">Tell us what you need and how we can reach you.</p>
 
               <div class="form-group">
                 <label for="name">Your Name *</label>
-                <input type="text" id="name" required placeholder="e.g. Rahul Sharma" />
+                <input type="text" id="name" name="name" required placeholder="e.g. Rahul Sharma" autocomplete="name" />
+                <span class="field-error" id="nameError">Please enter your name.</span>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="email">Email Address *</label>
-                  <input type="email" id="email" required placeholder="rahul@example.com" />
+                  <input type="email" id="email" name="email" required placeholder="rahul@example.com"
+                    autocomplete="email" />
+                  <span class="field-error" id="emailError">Please enter a valid email address.</span>
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone / WhatsApp</label>
-                  <input type="tel" id="phone" placeholder="+91 98765 43210" />
+                  <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="projectType">Project Category</label>
-                <select id="projectType">
+                <select id="projectType" name="projectType">
                   <option value="gym">Gym / Fitness Platform</option>
                   <option value="event">Live Event / Quiz Engine</option>
                   <option value="web">Business Website / Web App</option>
@@ -1092,101 +683,145 @@
 
               <div class="form-group">
                 <label for="message">Project Overview *</label>
-                <textarea id="message" rows="4" required
-                  placeholder="Describe your idea, required features, or any questions..."></textarea>
+                <textarea id="message" name="message" rows="4" required
+                  placeholder="Describe your idea, features, or questions..."></textarea>
+                <span class="field-error" id="messageError">Please describe your project inquiry.</span>
               </div>
 
               <button type="submit" class="btn btn-primary btn-block" id="formSubmitBtn">
                 <span>Send Message</span>
-                <i class="fa-solid fa-paper-plane"></i>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
               </button>
 
-              <div class="form-feedback hidden" id="formFeedback">
-                <i class="fa-solid fa-circle-check"></i>
-                <span>Thank you! Your inquiry has been saved. Our team will get back to you shortly.</span>
+              <div class="form-feedback hidden" id="formFeedback" role="status" aria-live="polite">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                <span>Thank you. Your inquiry has been saved and our team will reply soon.</span>
               </div>
-              <div class="form-error hidden" id="formError">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+
+              <div class="form-error hidden" id="formError" role="alert">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                 <span id="formErrorText">Unable to send your message. Please try again.</span>
               </div>
             </form>
           </div>
-
         </div>
       </div>
     </section>
+
+    <!-- 8. SMALL PROGRAMS BANNER -->
+    <section class="section section-subtle programs-banner-section" aria-label="Training programs">
+      <div class="container">
+        <div class="card programs-banner">
+          <div>
+            <span class="eyebrow">Training &amp; Internships</span>
+            <h2>GenAI 2027 Crash Course &amp; 6-Month Java Full Stack Internship</h2>
+            <p>Looking to learn hands-on Generative AI or join our remote industrial internship mentored by Rehan
+              Chougale &amp; Team?</p>
+          </div>
+          <a href="/programs" class="btn btn-primary">
+            <span>Explore Programs</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Clean, Balanced Footer -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand-col">
-          <div class="footer-logo">
-            <img src="ROLogo.jpeg" alt="RO Softwares" />
-            <div class="f-text">
-              <span class="f-name">RO SOFTWARES</span>
-              <span class="f-motto">BUILD • AUTOMATE • GROW</span>
+        <div class="footer-col">
+          <a href="/" class="brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#14171F" />
+              <path d="M16 44V20H27C31.4 20 34.5 22.8 34.5 27C34.5 30.2 32.6 32.6 29.6 33.5L35 44H29.4L24.6 34.2H21V44H16ZM21 29.8H26.4C28.4 29.8 29.6 28.7 29.6 27C29.6 25.3 28.4 24.2 26.4 24.2H21V29.8Z" fill="#FAFAF7" />
+              <circle cx="43.5" cy="32" r="8.5" stroke="#2447F5" stroke-width="5" />
+            </svg>
+            <div class="brand-wordmark">
+              <span class="brand-name">RO Softwares</span>
+              <span class="brand-sub">BUILD &bull; AUTOMATE &bull; GROW</span>
             </div>
-          </div>
-          <p class="footer-desc">
-            You think it on paper. We build it with technology. Dedicated engineering for modern businesses, live
-            events, and custom software.
-          </p>
+          </a>
+          <p class="footer-desc">You think it on paper. We build it with technology.</p>
         </div>
 
-        <div class="footer-nav-col">
+        <div class="footer-col">
           <h5>Navigation</h5>
           <ul>
-            <li><a href="#about">About Philosophy</a></li>
-            <li><a href="#services">Our Capabilities</a></li>
-            <li><a href="#programs">Courses &amp; Internships</a></li>
-            <li><a href="#register">Register Online</a></li>
-            <li><a href="#projects">Featured Projects</a></li>
-            <li><a href="#team">Leadership & Team</a></li>
-            <li><a href="#process">Development Process</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="/programs">Programs</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#team">Team</a></li>
             <li><a href="/admin">Admin Portal</a></li>
           </ul>
         </div>
 
-        <div class="footer-nav-col">
-          <h5>Solutions</h5>
+        <div class="footer-col">
+          <h5>Programs</h5>
           <ul>
-            <li><a href="#projects">Gym Management SaaS</a></li>
-            <li><a href="#projects">State Quiz & Event Platforms</a></li>
-            <li><a href="#projects">Custom Business Portals</a></li>
-            <li><a href="#contact">Hire Dedicated Squad</a></li>
+            <li><a href="/programs">GenAI 2027 Course</a></li>
+            <li><a href="/programs">6-Month Industrial Internship</a></li>
+            <li><a href="/programs#register">Register Online</a></li>
           </ul>
         </div>
 
-        <div class="footer-contact-col">
-          <h5>Direct Contact</h5>
-          <p><i class="fa-solid fa-envelope"></i> contact@rosoftwares.com</p>
-          <p><i class="fa-brands fa-whatsapp"></i> WhatsApp Available</p>
-          <p><i class="fa-solid fa-users"></i> Specialized Core Team</p>
-          <a href="#contact" class="btn btn-secondary btn-sm mt-3">Start a Project</a>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <div class="footer-contact-list">
+            <a href="mailto:contact@rosoftwares.com">contact@rosoftwares.com</a>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20RO%20Softwares%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank" rel="noopener noreferrer">WhatsApp Consultation</a>
+            <span>Remote Location (Online)</span>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>&copy; <span id="currentYear">2026</span> RO Softwares. All rights reserved.</p>
-        <a href="#hero" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+        <a href="#hero" class="back-to-top">
+          <span>Back to top</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Project Screenshots -->
-  <div class="image-lightbox-modal" id="imageLightbox" aria-hidden="true">
+  <!-- Keyboard-Friendly Gallery Lightbox -->
+  <div class="image-lightbox-modal" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption"
+    aria-hidden="true">
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close Lightbox">&times;</button>
-      <img src="projects/Gym.png" alt="Full Screenshot Preview" id="lightboxImg" />
-      <div class="lightbox-caption" id="lightboxCaption">RV Fitness - Landing & Membership Pricing</div>
+      <div class="lightbox-toolbar">
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrevBtn" aria-label="Previous screenshot">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxNextBtn" aria-label="Next screenshot">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+        </div>
+        <button type="button" class="lightbox-btn" id="lightboxCloseBtn" aria-label="Close lightbox">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <img src="/projects/Gym.png" alt="Project screenshot preview" id="lightboxImg" />
+      <div class="lightbox-caption" id="lightboxCaption">Project Screenshot</div>
     </div>
   </div>
 
-  <!-- Clean, Lightweight Script -->
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 
 </html>

@@ -23,10 +23,12 @@ const MIME_TYPES = {
 
 const PUBLIC_FILES = new Set([
   'index.html',
+  'programs.html',
   'admin.html',
   'style.css',
   'script.js',
   'admin.js',
+  'favicon.svg',
   'ROLogo.jpeg',
   'hero-studio.jpg',
   'REHAN PROFILE.jpg'
@@ -49,9 +51,11 @@ function resolveStaticPath(relPath) {
 }
 
 function serveStaticFile(res, urlPath) {
-  let relPath = decodeURIComponent(urlPath).replace(/^\/+/, '');
+  let relPath = decodeURIComponent(urlPath).replace(/^\/+/, '').replace(/\/+$/, '');
   if (relPath === '') relPath = 'index.html';
+  if (relPath === 'programs') relPath = 'programs.html';
   if (relPath === 'admin') relPath = 'admin.html';
+  if (relPath === 'favicon.ico') relPath = 'favicon.svg';
 
   const isAllowedFile = PUBLIC_FILES.has(relPath);
   const isAllowedDir = PUBLIC_DIRS.some((dir) => relPath.startsWith(dir));

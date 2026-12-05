@@ -1,54 +1,36 @@
-// RO SOFTWARES - Clean, Lightweight Interactions & Theme Management
+// RO SOFTWARES — Client Interactions, Forms & Accessible UI
 
 document.addEventListener('DOMContentLoaded', () => {
-
-  // 1. Dual Theme Switcher (Dark & White / Light)
-  const themeToggleBtn = document.getElementById('themeToggleBtn');
-  const themeIcon = document.getElementById('themeIcon');
-  const root = document.documentElement;
-
-  // Retrieve saved preference or default to dark
-  const currentTheme = localStorage.getItem('ro_theme') || 'dark';
-  applyTheme(currentTheme);
-
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    localStorage.setItem('ro_theme', theme);
-
-    if (themeIcon) {
-      if (theme === 'light') {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      }
+  // 0. Preserve old Home anchor links (#programs, #register) -> /programs
+  if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+    if (window.location.hash === '#programs') {
+      window.location.replace('/programs');
+      return;
+    }
+    if (window.location.hash === '#register') {
+      window.location.replace('/programs#register');
+      return;
     }
   }
 
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const active = root.getAttribute('data-theme') || 'dark';
-      const target = active === 'dark' ? 'light' : 'dark';
-      applyTheme(target);
-    });
-  }
-
-  // 2. Mobile Menu Toggle & Backdrop
+  // 1. Mobile Menu Toggle & Backdrop
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const navLinks = document.getElementById('navLinks');
   const navBackdrop = document.getElementById('navBackdrop');
 
-  function closeMobileMenu() {
+  const menuIconSvg =
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+  const closeIconSvg =
+    '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+  function closeMobileMenu({ returnFocus = false } = {}) {
     if (navLinks) navLinks.classList.remove('open');
     if (navBackdrop) navBackdrop.classList.remove('active');
     if (mobileBtn) {
       mobileBtn.setAttribute('aria-expanded', 'false');
-      const icon = mobileBtn.querySelector('i');
-      if (icon) {
-        icon.classList.add('fa-bars');
-        icon.classList.remove('fa-xmark');
-      }
+      mobileBtn.setAttribute('aria-label', 'Open menu');
+      mobileBtn.innerHTML = menuIconSvg;
+      if (returnFocus) mobileBtn.focus();
     }
     document.body.classList.remove('menu-open');
   }
@@ -58,19 +40,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navBackdrop) navBackdrop.classList.add('active');
     if (mobileBtn) {
       mobileBtn.setAttribute('aria-expanded', 'true');
-      const icon = mobileBtn.querySelector('i');
-      if (icon) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-xmark');
-      }
+      mobileBtn.setAttribute('aria-label', 'Close menu');
+      mobileBtn.innerHTML = closeIconSvg;
     }
     document.body.classList.add('menu-open');
   }
 
   if (mobileBtn && navLinks) {
     mobileBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.contains('open');
-      if (isOpen) {
+      if (navLinks.classList.contains('open')) {
         closeMobileMenu();
       } else {
         openMobileMenu();
@@ -78,16 +56,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (navBackdrop) {
-      navBackdrop.addEventListener('click', closeMobileMenu);
+      navBackdrop.addEventListener('click', () => closeMobileMenu());
     }
 
-    // Close on link click inside drawer
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeMobileMenu());
     });
   }
 
-  // 3. Contact Form Submission (Saved to SQLite via /api/inquiries)
+  // 2. Dynamic Past-Date Guard for Program Start Dates
+  const todayIso = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll('[data-start-date]').forEach((el) => {
+    const startIso = el.getAttribute('data-start-date');
+    if (startIso && startIso < todayIso) {
+      if (el.classList.contains('program-status')) {
+        el.textContent = 'Next batch dates announced soon';
+      } else if (el.classList.contains('spec-val')) {
+        el.textContent = 'Next batch opening soon';
+      } else if (el.classList.contains('pro-sub')) {
+        el.textContent = '10 Days • Live Online • ₹999 / ₹799';
+      } else {
+        el.textContent = 'Next cohort • 1.5 hrs/day';
+      }
+    }
+  });
+
+  // Helper: Inline Field Validation
+  function setFieldError(inputEl, hasErr) {
+    if (!inputEl) return;
+    const group = inputEl.closest('.form-group');
+    if (group) group.classList.toggle('has-error', hasErr);
+  }
+
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  function isValidPhone(val) {
+    const digits = val.replace(/\D/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+
+  // 3. Contact Form Submission (/api/inquiries)
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('formSubmitBtn');
   const feedback = document.getElementById('formFeedback');
@@ -95,42 +105,66 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactErrorText = document.getElementById('formErrorText');
 
   if (contactForm && submitBtn) {
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const msgInput = document.getElementById('message');
+
+    [nameInput, emailInput, msgInput].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', () => setFieldError(el, false));
+      }
+    });
+
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       if (feedback) feedback.classList.add('hidden');
       if (contactError) contactError.classList.add('hidden');
 
-      const originalText = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Message...';
+      const nameVal = nameInput?.value.trim() || '';
+      const emailVal = emailInput?.value.trim() || '';
+      const phoneVal = document.getElementById('phone')?.value.trim() || '';
+      const projectTypeVal = document.getElementById('projectType')?.value || 'custom';
+      const msgVal = msgInput?.value.trim() || '';
 
-      const payload = {
-        name: document.getElementById('name')?.value.trim() || '',
-        email: document.getElementById('email')?.value.trim() || '',
-        phone: document.getElementById('phone')?.value.trim() || '',
-        project_type: document.getElementById('projectType')?.value || 'custom',
-        message: document.getElementById('message')?.value.trim() || ''
-      };
+      let invalid = false;
+      if (nameVal.length < 2) {
+        setFieldError(nameInput, true);
+        invalid = true;
+      }
+      if (!isValidEmail(emailVal)) {
+        setFieldError(emailInput, true);
+        invalid = true;
+      }
+      if (msgVal.length < 3) {
+        setFieldError(msgInput, true);
+        invalid = true;
+      }
+      if (invalid) return;
+
+      const originalHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Message...';
 
       try {
         const res = await fetch('/api/inquiries', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            phone: phoneVal,
+            project_type: projectTypeVal,
+            message: msgVal
+          })
         });
         const data = await res.json();
-
         if (!res.ok || !data.ok) {
           throw new Error(data.error || 'Unable to send your message right now.');
         }
 
         if (feedback) feedback.classList.remove('hidden');
         contactForm.reset();
-
-        setTimeout(() => {
-          if (feedback) feedback.classList.add('hidden');
-        }, 7000);
       } catch (err) {
         if (contactError && contactErrorText) {
           contactErrorText.textContent = err.message || 'Network error. Please try again.';
@@ -138,12 +172,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
+        submitBtn.innerHTML = originalHtml;
       }
     });
   }
 
-  // 3B. Course & Internship Registration Form (/api/registrations)
+  // 4. Course & Internship Registration Form (/api/registrations)
   const regForm = document.getElementById('registrationForm');
   const regSubmitBtn = document.getElementById('regSubmitBtn');
   const regFeedback = document.getElementById('regFeedback');
@@ -151,8 +185,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const regError = document.getElementById('regError');
   const regErrorText = document.getElementById('regErrorText');
   const enrollmentTypeGroup = document.getElementById('enrollmentTypeGroup');
+  const internshipBatchGroup = document.getElementById('internshipBatchGroup');
+  const isJdbcCheckbox = document.getElementById('regIsJdbcBatch');
+  const jdbcFieldsGroup = document.getElementById('jdbcFieldsGroup');
+  const jdbcBatchNameInput = document.getElementById('regJdbcBatchName');
+  const jdbcRollNoInput = document.getElementById('regJdbcRollNo');
+  const jdbcDiscountAmount = document.getElementById('jdbcDiscountAmount');
+  const internshipFinalFee = document.getElementById('internshipFinalFee');
   const programRadios = document.querySelectorAll('input[name="program"]');
   const selectProgramBtns = document.querySelectorAll('.select-program-btn');
+
+  function syncJdbcDiscount() {
+    const isInternship = !internshipBatchGroup?.classList.contains('hidden');
+    const isJdbc = Boolean(isJdbcCheckbox && isJdbcCheckbox.checked);
+    if (jdbcFieldsGroup) jdbcFieldsGroup.classList.toggle('hidden', !isJdbc);
+    if (jdbcBatchNameInput) jdbcBatchNameInput.required = isInternship && isJdbc;
+    if (jdbcRollNoInput) jdbcRollNoInput.required = isInternship && isJdbc;
+    if (jdbcDiscountAmount) jdbcDiscountAmount.textContent = isJdbc ? '- ₹1,125' : '- ₹0';
+    if (internshipFinalFee) internshipFinalFee.textContent = isJdbc ? '₹6,375' : '₹7,500';
+    if (!isJdbc) {
+      setFieldError(jdbcBatchNameInput, false);
+      setFieldError(jdbcRollNoInput, false);
+    }
+  }
 
   function syncProgramFields() {
     const checked = document.querySelector('input[name="program"]:checked');
@@ -160,11 +215,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (enrollmentTypeGroup) {
       enrollmentTypeGroup.classList.toggle('hidden', selectedProgram !== 'genai-2027');
     }
+    if (internshipBatchGroup) {
+      internshipBatchGroup.classList.toggle('hidden', selectedProgram !== 'internship-java-fullstack');
+    }
+    syncJdbcDiscount();
+  }
+
+  if (isJdbcCheckbox) {
+    isJdbcCheckbox.addEventListener('change', syncJdbcDiscount);
   }
 
   programRadios.forEach((radio) => {
     radio.addEventListener('change', syncProgramFields);
   });
+
+  // Preselect program from URL query (?program=internship-java-fullstack) if provided
+  const urlParams = new URLSearchParams(window.location.search);
+  const queryProgram = urlParams.get('program');
+  if (queryProgram) {
+    const matchingRadio = document.querySelector(`input[name="program"][value="${queryProgram}"]`);
+    if (matchingRadio) matchingRadio.checked = true;
+  }
   syncProgramFields();
 
   selectProgramBtns.forEach((btn) => {
@@ -181,12 +252,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const nameInput = document.getElementById('regFullName');
       if (nameInput) {
-        setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
       }
     });
   });
 
   if (regForm && regSubmitBtn) {
+    const regFullName = document.getElementById('regFullName');
+    const regPhone = document.getElementById('regPhone');
+    const regEmail = document.getElementById('regEmail');
+    const regCollege = document.getElementById('regCollege');
+    const regQualification = document.getElementById('regQualification');
+
+    [regFullName, regPhone, regEmail, regCollege, regQualification, jdbcBatchNameInput, jdbcRollNoInput].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', () => setFieldError(el, false));
+        el.addEventListener('change', () => setFieldError(el, false));
+      }
+    });
+
     regForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -195,24 +279,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const checkedProgram = document.querySelector('input[name="program"]:checked');
       const selectedProgram = checkedProgram ? checkedProgram.value : 'genai-2027';
+      const isJdbc = selectedProgram === 'internship-java-fullstack' && Boolean(isJdbcCheckbox?.checked);
+
+      const fullName = regFullName?.value.trim() || '';
+      const phone = regPhone?.value.trim() || '';
+      const email = regEmail?.value.trim() || '';
+      const college = regCollege?.value.trim() || '';
+      const qualification = regQualification?.value || '';
+      const jdbcBatchName = isJdbc ? (jdbcBatchNameInput?.value.trim() || '') : '';
+      const jdbcRollNo = isJdbc ? (jdbcRollNoInput?.value.trim() || '') : '';
+
+      let invalid = false;
+      if (fullName.length < 2) {
+        setFieldError(regFullName, true);
+        invalid = true;
+      }
+      if (!isValidPhone(phone)) {
+        setFieldError(regPhone, true);
+        invalid = true;
+      }
+      if (!isValidEmail(email)) {
+        setFieldError(regEmail, true);
+        invalid = true;
+      }
+      if (college.length < 2) {
+        setFieldError(regCollege, true);
+        invalid = true;
+      }
+      if (qualification.length < 2) {
+        setFieldError(regQualification, true);
+        invalid = true;
+      }
+      if (isJdbc && jdbcBatchName.length < 2) {
+        setFieldError(jdbcBatchNameInput, true);
+        invalid = true;
+      }
+      if (isJdbc && jdbcRollNo.length < 1) {
+        setFieldError(jdbcRollNoInput, true);
+        invalid = true;
+      }
+      if (invalid) return;
 
       const payload = {
         program: selectedProgram,
         enrollment_type: selectedProgram === 'genai-2027'
           ? (document.getElementById('regEnrollmentType')?.value || 'individual')
-          : 'standard',
-        full_name: document.getElementById('regFullName')?.value.trim() || '',
-        phone: document.getElementById('regPhone')?.value.trim() || '',
-        email: document.getElementById('regEmail')?.value.trim() || '',
-        city: document.getElementById('regCity')?.value.trim() || '',
-        college: document.getElementById('regCollege')?.value.trim() || '',
-        qualification: document.getElementById('regQualification')?.value || '',
+          : (isJdbc ? 'jdbc_batch' : 'standard'),
+        is_jdbc_batch: isJdbc,
+        jdbc_batch_name: jdbcBatchName,
+        jdbc_roll_no: jdbcRollNo,
+        full_name: fullName,
+        phone,
+        email,
+        city: document.getElementById('regCity')?.value.trim() || 'Remote Location',
+        college,
+        qualification,
         notes: document.getElementById('regNotes')?.value.trim() || ''
       };
 
-      const originalText = regSubmitBtn.innerHTML;
+      const originalHtml = regSubmitBtn.innerHTML;
       regSubmitBtn.disabled = true;
-      regSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Registration...';
+      regSubmitBtn.textContent = 'Submitting Registration...';
 
       try {
         const res = await fetch('/api/registrations', {
@@ -230,15 +357,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (regFeedback && regFeedbackText) {
           regFeedbackText.innerHTML = '';
           const titleLine = document.createElement('strong');
-          titleLine.textContent = `Registration Confirmed! ID: ${reg.reg_code}`;
+          titleLine.textContent = `Registration confirmed. ID: ${reg.reg_code}`;
           const detailLine = document.createElement('div');
-          detailLine.textContent = `You are registered for ${reg.program_title} (${reg.fee_label}). Our team will contact you shortly on ${reg.phone}.`;
+          detailLine.textContent = `Registered for ${reg.program_title} (${reg.fee_label}). We will contact you on ${reg.phone}.`;
           regFeedbackText.appendChild(titleLine);
           regFeedbackText.appendChild(detailLine);
           regFeedback.classList.remove('hidden');
         }
 
         regForm.reset();
+        const cityField = document.getElementById('regCity');
+        if (cityField) cityField.value = 'Remote Location';
         const restoreRadio = document.querySelector(`input[name="program"][value="${selectedProgram}"]`);
         if (restoreRadio) restoreRadio.checked = true;
         syncProgramFields();
@@ -249,128 +378,146 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } finally {
         regSubmitBtn.disabled = false;
-        regSubmitBtn.innerHTML = originalText;
+        regSubmitBtn.innerHTML = originalHtml;
       }
     });
   }
 
-  // 4. Dynamic Year
+  // 5. Dynamic Year & Back-to-Top on Programs page
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 5. Interactive Project Screenshot Switchers & Lightbox Modal (Gym & Team Tameer)
+  const backToTopLink = document.getElementById('backToTopLink');
+  if (backToTopLink) {
+    backToTopLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 6. Project Screenshot Switchers & Keyboard-Friendly Lightbox
   const screensWrappers = document.querySelectorAll('.project-screens-wrapper');
   const lightbox = document.getElementById('imageLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxCloseBtn');
+  const lightboxPrev = document.getElementById('lightboxPrevBtn');
+  const lightboxNext = document.getElementById('lightboxNextBtn');
   const lightboxBackdrop = document.getElementById('lightboxBackdrop');
 
-  function openLightbox(src, caption) {
-    if (lightbox && lightboxImg) {
-      lightboxImg.src = src;
-      if (lightboxCaption) lightboxCaption.textContent = caption || 'Project Screenshot';
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
+  let activeSlides = [];
+  let activeSlideIndex = 0;
+  let lastTriggerEl = null;
+
+  function renderLightboxSlide() {
+    if (!activeSlides.length || !lightboxImg) return;
+    const slide = activeSlides[activeSlideIndex];
+    lightboxImg.src = slide.src;
+    lightboxImg.alt = slide.caption;
+    if (lightboxCaption) lightboxCaption.textContent = slide.caption;
+  }
+
+  function openLightbox(slides, startIndex, triggerEl) {
+    if (!lightbox || !slides.length) return;
+    activeSlides = slides;
+    activeSlideIndex = startIndex;
+    lastTriggerEl = triggerEl || document.activeElement;
+    renderLightboxSlide();
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
-    if (lightbox) {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = '';
+    if (!lightbox || !lightbox.classList.contains('active')) return;
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
     }
   }
 
-  screensWrappers.forEach(wrapper => {
+  function stepLightbox(delta) {
+    if (!activeSlides.length) return;
+    activeSlideIndex = (activeSlideIndex + delta + activeSlides.length) % activeSlides.length;
+    renderLightboxSlide();
+  }
+
+  screensWrappers.forEach((wrapper) => {
     const mainImg = wrapper.querySelector('.active-preview-img');
-    const displayBox = wrapper.querySelector('.screen-display');
-    const tabs = wrapper.querySelectorAll('.thumb-tab');
+    const displayBtn = wrapper.querySelector('.screen-display');
+    const tabs = Array.from(wrapper.querySelectorAll('.thumb-tab'));
+    const slides = tabs.map((tab) => ({
+      src: tab.getAttribute('data-src'),
+      caption: tab.getAttribute('data-caption') || 'Project Screenshot'
+    }));
+    let selectedIdx = 0;
 
-    let currentCaption = tabs[0] ? tabs[0].getAttribute('data-caption') : 'Project Screenshot';
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', (e) => {
-        e.stopPropagation();
-        tabs.forEach(t => t.classList.remove('active'));
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
-
-        const newSrc = tab.getAttribute('data-src');
-        currentCaption = tab.getAttribute('data-caption') || 'Project Screenshot';
-
-        if (mainImg) {
-          mainImg.style.opacity = '0.35';
+        selectedIdx = idx;
+        if (mainImg && slides[idx]?.src) {
+          mainImg.style.opacity = '0.45';
           setTimeout(() => {
-            mainImg.src = newSrc;
+            mainImg.src = slides[idx].src;
             mainImg.style.opacity = '1';
-          }, 150);
+          }, 120);
         }
       });
     });
 
-    if (displayBox && mainImg) {
-      displayBox.addEventListener('click', () => {
-        openLightbox(mainImg.src, currentCaption);
+    if (displayBtn) {
+      displayBtn.addEventListener('click', () => {
+        openLightbox(slides, selectedIdx, displayBtn);
       });
     }
   });
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
-
-  // 5B. Interactive Program Card Tabs (GenAI & Internship Cards)
-  document.querySelectorAll('[data-card-tabs]').forEach((wrap) => {
-    const tabBtns = wrap.querySelectorAll('.program-tab-btn');
-    const tabPanes = wrap.querySelectorAll('.program-tab-pane');
-
-    tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-tab-target');
-        tabBtns.forEach((b) => b.classList.remove('active'));
-        tabPanes.forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        const targetPane = targetId ? wrap.querySelector(`#${targetId}`) : null;
-        if (targetPane) targetPane.classList.add('active');
-      });
-    });
-  });
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => stepLightbox(1));
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+    if (lightbox && lightbox.classList.contains('active')) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft') {
+        stepLightbox(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepLightbox(1);
+      }
+      return;
+    }
+
+    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+      closeMobileMenu({ returnFocus: true });
+    }
   });
 
-  // 6. Interactive Team Category Filter Tabs
-  const teamFilterBtns = document.querySelectorAll('.team-filter-btn');
-  const teamCards = document.querySelectorAll('.team-card-compact');
-
-  if (teamFilterBtns.length > 0 && teamCards.length > 0) {
-    teamFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetFilter = btn.getAttribute('data-filter');
-
-        // Update active tab state
-        teamFilterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // Filter team cards with smooth animation
-        teamCards.forEach(card => {
-          const cat = card.getAttribute('data-category');
-          if (targetFilter === 'all' || targetFilter === cat) {
-            card.classList.remove('is-hidden');
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(6px)';
-            setTimeout(() => {
-              card.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            }, 20);
-          } else {
-            card.classList.add('is-hidden');
+  // 7. Gentle Scroll Reveal (respecting prefers-reduced-motion)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
-      });
-    });
+      },
+      { threshold: 0.08 }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 });

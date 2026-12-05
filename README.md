@@ -59,12 +59,12 @@ npm start
 - **Admin Panel:** `http://localhost:3000/admin` (default credentials: `admin` / `rosoftwares@2026`, configurable via `.env` — see `.env.example`)
 - **Local Database File:** Automatically created at `data/ro_softwares.db`
 
-### Deploying on Vercel
+### Deploying on Vercel with Supabase PostgreSQL
 - `server.js` is configured as the Vercel Node.js server entrypoint (`"main": "server.js"` in `package.json`) with static assets bundled via `vercel.json`.
-- For persistent cloud database storage across serverless invocations on Vercel, set these Environment Variables in your Vercel project settings:
+- For persistent Supabase PostgreSQL storage on Vercel (and locally via `.env`), set these Environment Variables in your Vercel project settings:
+  - `DATABASE_URL` = `postgresql://postgres:<YOUR-DATABASE-PASSWORD>@db.mksjmgskwyntoiwsfffk.supabase.co:5432/postgres` (or your Supabase Session/Transaction Pooler URI if IPv4 is required by Vercel)
   - `ADMIN_USERNAME` and `ADMIN_PASSWORD`
   - `SESSION_SECRET`
-  - `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (from [Turso](https://turso.tech))
 
 ---
 

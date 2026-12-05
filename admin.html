@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -7,38 +7,33 @@
   <title>Admin Portal — RO Softwares</title>
   <meta name="robots" content="noindex, nofollow" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 
 <body class="admin-body">
   <header class="navbar">
-    <div class="nav-container">
+    <div class="container nav-inner">
       <a href="/" class="brand">
-        <img src="ROLogo.jpeg" alt="RO Softwares" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">RO SOFTWARES</span>
-          <span class="brand-motto">ADMINISTRATION PORTAL</span>
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#14171F" />
+          <path d="M16 44V20H27C31.4 20 34.5 22.8 34.5 27C34.5 30.2 32.6 32.6 29.6 33.5L35 44H29.4L24.6 34.2H21V44H16ZM21 29.8H26.4C28.4 29.8 29.6 28.7 29.6 27C29.6 25.3 28.4 24.2 26.4 24.2H21V29.8Z" fill="#FAFAF7" />
+          <circle cx="43.5" cy="32" r="8.5" stroke="#2447F5" stroke-width="5" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-name">RO Softwares</span>
+          <span class="brand-sub">ADMIN PORTAL</span>
         </div>
       </a>
 
       <div class="nav-actions">
-        <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light / Dark mode">
-          <i class="fa-solid fa-moon" id="themeIcon"></i>
-        </button>
-        <a href="/" class="btn btn-nav">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Website</span>
-        </a>
-        <button type="button" class="btn btn-secondary btn-sm hidden" id="logoutBtn">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Logout</span>
-        </button>
+        <a href="/" class="btn btn-secondary btn-sm">Back to Website</a>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="logoutBtn">Logout</button>
       </div>
     </div>
   </header>
@@ -48,14 +43,17 @@
 
       <!-- Login View -->
       <section id="loginSection" class="admin-login-wrap hidden">
-        <div class="admin-login-card">
+        <div class="card admin-login-card">
           <div class="admin-login-header">
-            <span class="tagline">RESTRICTED ACCESS</span>
+            <div class="admin-login-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            </div>
+            <span class="eyebrow">Restricted Access</span>
             <h1>Admin Sign In</h1>
-            <p>Sign in to manage GenAI 2027 course enrollments, 6-month internship applicants, and project inquiries.</p>
+            <p>Sign in to view GenAI 2027 enrollments, internship registrations, and project inquiries.</p>
           </div>
 
-          <form id="adminLoginForm" class="clean-form">
+          <form id="adminLoginForm">
             <div class="form-group">
               <label for="loginUsername">Username</label>
               <input type="text" id="loginUsername" required autocomplete="username" placeholder="admin" />
@@ -67,13 +65,10 @@
                 placeholder="Enter admin password" />
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
-              <span>Sign In to Dashboard</span>
-              <i class="fa-solid fa-lock-open"></i>
-            </button>
+            <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign In to Dashboard</button>
 
-            <div class="form-error hidden" id="loginError">
-              <i class="fa-solid fa-triangle-exclamation"></i>
+            <div class="form-error hidden" id="loginError" role="alert">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
               <span id="loginErrorText">Invalid credentials.</span>
             </div>
           </form>
@@ -84,58 +79,52 @@
       <section id="dashboardSection" class="admin-dashboard hidden">
         <div class="admin-header-bar">
           <div>
-            <span class="tagline">LIVE DATABASE RECORDS</span>
-            <h1 class="admin-title">Registrations &amp; Inquiries Dashboard</h1>
+            <span class="eyebrow">Database Records</span>
+            <h1 class="admin-title">Registrations &amp; Inquiries</h1>
           </div>
           <div class="admin-user-pill" id="adminUserLabel">
-            <i class="fa-solid fa-user-shield"></i>
             <span>Signed in as admin</span>
           </div>
         </div>
 
-        <!-- Storage Mode Banner (Shown on Vercel when Turso Cloud DB is not yet attached) -->
         <div class="storage-warning-banner hidden" id="storageWarningBanner">
-          <i class="fa-solid fa-circle-info"></i>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
           <div>
             <strong>Temporary Serverless Storage Active:</strong> Records are currently saved to ephemeral
-            <code>/tmp</code> storage on Vercel. Add <code>TURSO_DATABASE_URL</code> and
-            <code>TURSO_AUTH_TOKEN</code> in Vercel Environment Variables to persist registrations permanently in the cloud.
+            <code>/tmp</code> storage on Vercel. Add <code>DATABASE_URL</code> (Supabase PostgreSQL) in Vercel
+            Environment Variables for permanent persistence.
           </div>
         </div>
 
-        <!-- KPI Stats Grid -->
         <div class="admin-stats-grid">
-          <div class="admin-stat-card">
-            <span class="asc-label">Total Registrations</span>
+          <div class="card admin-stat-card">
+            <div class="asc-top"><span class="asc-label">Total Registrations</span></div>
             <strong class="asc-value" id="statTotalReg">0</strong>
           </div>
-          <div class="admin-stat-card">
-            <span class="asc-label">GenAI 2027 Course</span>
-            <strong class="asc-value text-cyan" id="statGenai">0</strong>
+          <div class="card admin-stat-card">
+            <div class="asc-top"><span class="asc-label">GenAI 2027 Course</span></div>
+            <strong class="asc-value" id="statGenai">0</strong>
           </div>
-          <div class="admin-stat-card">
-            <span class="asc-label">6-Month Internship</span>
-            <strong class="asc-value text-purple" id="statInternship">0</strong>
+          <div class="card admin-stat-card">
+            <div class="asc-top"><span class="asc-label">6-Month Internship</span></div>
+            <strong class="asc-value" id="statInternship">0</strong>
           </div>
-          <div class="admin-stat-card">
-            <span class="asc-label">Pending Follow-up</span>
-            <strong class="asc-value text-amber" id="statPending">0</strong>
+          <div class="card admin-stat-card">
+            <div class="asc-top"><span class="asc-label">Pending Follow-up</span></div>
+            <strong class="asc-value" id="statPending">0</strong>
           </div>
-          <div class="admin-stat-card">
-            <span class="asc-label">Project Inquiries</span>
-            <strong class="asc-value text-green" id="statInquiries">0</strong>
+          <div class="card admin-stat-card">
+            <div class="asc-top"><span class="asc-label">Project Inquiries</span></div>
+            <strong class="asc-value" id="statInquiries">0</strong>
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="admin-tabs">
           <button type="button" class="admin-tab-btn active" data-tab="registrations">
-            <i class="fa-solid fa-graduation-cap"></i>
             <span>Program Registrations</span>
             <span class="filter-count" id="tabRegCount">0</span>
           </button>
           <button type="button" class="admin-tab-btn" data-tab="inquiries">
-            <i class="fa-solid fa-envelope-open-text"></i>
             <span>Contact Inquiries</span>
             <span class="filter-count" id="tabInqCount">0</span>
           </button>
@@ -145,9 +134,9 @@
         <div id="registrationsPanel" class="admin-panel">
           <div class="admin-toolbar">
             <div class="toolbar-search">
-              <i class="fa-solid fa-magnifying-glass"></i>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
               <input type="text" id="regSearchInput"
-                placeholder="Search by Reg ID, name, email, phone, college or city..." />
+                placeholder="Search by Reg ID, name, email, phone, college or JDBC roll no..." />
             </div>
 
             <div class="toolbar-filters">
@@ -165,15 +154,8 @@
                 <option value="cancelled">Cancelled</option>
               </select>
 
-              <button type="button" class="btn btn-secondary btn-sm" id="refreshRegBtn">
-                <i class="fa-solid fa-rotate"></i>
-                <span>Refresh</span>
-              </button>
-
-              <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">
-                <i class="fa-solid fa-file-csv"></i>
-                <span>Export CSV</span>
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshRegBtn">Refresh</button>
+              <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">Export CSV</button>
             </div>
           </div>
 
@@ -183,7 +165,7 @@
                 <tr>
                   <th>Reg Code</th>
                   <th>Applicant</th>
-                  <th>Program &amp; Tier</th>
+                  <th>Program &amp; Fee</th>
                   <th>College &amp; Degree</th>
                   <th>Status</th>
                   <th>Submitted</th>
@@ -203,7 +185,7 @@
         <div id="inquiriesPanel" class="admin-panel hidden">
           <div class="admin-toolbar">
             <div class="toolbar-search">
-              <i class="fa-solid fa-magnifying-glass"></i>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
               <input type="text" id="inqSearchInput" placeholder="Search inquiries by name, email, phone or message..." />
             </div>
 
@@ -214,11 +196,7 @@
                 <option value="reviewed">Reviewed</option>
                 <option value="replied">Replied</option>
               </select>
-
-              <button type="button" class="btn btn-secondary btn-sm" id="refreshInqBtn">
-                <i class="fa-solid fa-rotate"></i>
-                <span>Refresh</span>
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshInqBtn">Refresh</button>
             </div>
           </div>
 
@@ -248,7 +226,8 @@
   </main>
 
   <!-- Registration Detail & Edit Modal -->
-  <div class="admin-modal hidden" id="regDetailModal" aria-hidden="true">
+  <div class="admin-modal hidden" id="regDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalApplicantName"
+    aria-hidden="true">
     <div class="admin-modal-backdrop" id="modalBackdrop"></div>
     <div class="admin-modal-card">
       <div class="admin-modal-header">
@@ -273,29 +252,23 @@
         </div>
 
         <div class="form-group">
-          <label for="modalAdminNotes">Admin Internal Notes (Payment / Batch / Follow-up)</label>
+          <label for="modalAdminNotes">Admin Internal Notes</label>
           <textarea id="modalAdminNotes" rows="3"
-            placeholder="e.g. Fee received via UPI, added to GenAI Dec 2026 WhatsApp group..."></textarea>
+            placeholder="e.g. Fee received via UPI, added to batch WhatsApp group..."></textarea>
         </div>
       </div>
 
       <div class="admin-modal-footer">
-        <button type="button" class="btn btn-danger btn-sm" id="modalDeleteBtn">
-          <i class="fa-solid fa-trash"></i>
-          <span>Delete</span>
-        </button>
+        <button type="button" class="btn btn-danger btn-sm" id="modalDeleteBtn">Delete</button>
         <div class="modal-footer-right">
           <button type="button" class="btn btn-secondary btn-sm" id="modalCancelBtn">Cancel</button>
-          <button type="button" class="btn btn-primary btn-sm" id="modalSaveBtn">
-            <i class="fa-solid fa-floppy-disk"></i>
-            <span>Save Changes</span>
-          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="modalSaveBtn">Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="admin.js"></script>
+  <script src="/admin.js"></script>
 </body>
 
 </html>

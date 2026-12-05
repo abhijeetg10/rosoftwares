@@ -222,6 +222,11 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       tdProg.appendChild(badge);
       tdProg.appendChild(createTextEl('div', 'cell-sub', reg.fee_label || ''));
+      if (reg.is_jdbc_batch) {
+        tdProg.appendChild(
+          createTextEl('div', 'cell-sub', `JDBC: ${reg.jdbc_batch_name} • Roll: ${reg.jdbc_roll_no}`)
+        );
+      }
       tr.appendChild(tdProg);
 
       // 4. College & Degree
@@ -274,14 +279,18 @@ document.addEventListener('DOMContentLoaded', () => {
       viewBtn.type = 'button';
       viewBtn.className = 'icon-action-btn';
       viewBtn.title = 'View details & notes';
-      viewBtn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+      viewBtn.setAttribute('aria-label', `View ${reg.full_name}`);
+      viewBtn.innerHTML =
+        '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
       viewBtn.addEventListener('click', () => openRegistrationModal(reg));
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'icon-action-btn danger';
       delBtn.title = 'Delete registration';
-      delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+      delBtn.setAttribute('aria-label', `Delete ${reg.full_name}`);
+      delBtn.innerHTML =
+        '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
       delBtn.addEventListener('click', () => handleDeleteRegistration(reg));
 
       actionsWrap.appendChild(viewBtn);
@@ -383,7 +392,9 @@ document.addEventListener('DOMContentLoaded', () => {
       delBtn.type = 'button';
       delBtn.className = 'icon-action-btn danger';
       delBtn.title = 'Delete inquiry';
-      delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+      delBtn.setAttribute('aria-label', `Delete inquiry from ${inq.name}`);
+      delBtn.innerHTML =
+        '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
       delBtn.addEventListener('click', async () => {
         if (!confirm(`Delete inquiry from ${inq.name}?`)) return;
         try {
@@ -411,11 +422,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const fields = [
       ['Program', reg.program_title],
       ['Fee / Track', reg.fee_label || reg.enrollment_type],
+      ...(reg.is_jdbc_batch ? [
+        ['JDBC Batch Name', reg.jdbc_batch_name || '—'],
+        ['JDBC Roll Number', reg.jdbc_roll_no || '—']
+      ] : []),
       ['Email', reg.email],
       ['WhatsApp / Phone', reg.phone],
       ['College / Organization', reg.college],
       ['Degree / Status', reg.qualification],
-      ['City', reg.city || '—'],
+      ['Location', reg.city || 'Remote Location'],
       ['Submitted At', formatDate(reg.created_at)],
       ['Applicant Notes', reg.notes || 'None']
     ];
@@ -459,9 +474,8 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       loginError.classList.add('hidden');
 
-      const originalHtml = loginSubmitBtn.innerHTML;
       loginSubmitBtn.disabled = true;
-      loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+      loginSubmitBtn.textContent = 'Signing in...';
 
       try {
         const data = await apiFetch('/api/admin/login', {
@@ -479,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
         loginError.classList.remove('hidden');
       } finally {
         loginSubmitBtn.disabled = false;
-        loginSubmitBtn.innerHTML = originalHtml;
+        loginSubmitBtn.textContent = 'Sign In to Dashboard';
       }
     });
   }
